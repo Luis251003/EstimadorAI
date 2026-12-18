@@ -1,0 +1,5 @@
+.no-encontrado-page__link {
+  display: inline-block;
+  color: var(--primary);
+  text-underline-offset: 4px;
+}

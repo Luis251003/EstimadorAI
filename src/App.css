@@ -1,0 +1,20 @@
+.page-content {
+  width: min(100%, 1080px);
+  margin-inline: auto;
+}
+.stage-placeholder {
+  padding-top: 8px;
+}
+.stage-placeholder h1 {
+  font-size: 28px;
+  letter-spacing: -0.6px;
+}
+.stage-placeholder p {
+  color: var(--text-secondary);
+}
+.stage-placeholder__card {
+  padding: 36px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}

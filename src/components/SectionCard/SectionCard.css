@@ -1,0 +1,106 @@
+.section-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  scroll-margin-top: 20px;
+}
+.section-card__heading {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.section-card__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 20px 24px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  border-radius: 6px;
+}
+.section-card__toggle[aria-expanded="true"] {
+  border-radius: 6px 6px 0 0;
+}
+.section-card__toggle[aria-expanded="false"] {
+  padding: 13px 24px;
+}
+.section-card__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.section-card__title {
+  flex: 1;
+  min-width: 0;
+}
+.section-card__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--danger);
+  white-space: nowrap;
+}
+.section-card__state--complete {
+  color: var(--success);
+}
+.section-card__chevron {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: transform 0.15s;
+}
+.section-card__chevron.is-open {
+  transform: rotate(180deg);
+}
+.section-card__content {
+  display: grid;
+  gap: 18px;
+  padding: 0 24px 24px;
+}
+.section-card__content:before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 0;
+}
+.section-card__content[hidden] {
+  display: none;
+}
+@media (max-width: 560px) {
+  .section-card__toggle {
+    padding: 17px 18px;
+    gap: 8px;
+  }
+  .section-card__content {
+    padding: 0 18px 20px;
+  }
+  .section-card__title {
+    font-size: 12px;
+  }
+  .section-card__state {
+    font-size: 9px;
+    white-space: normal;
+    max-width: 86px;
+  }
+  .section-card__icon {
+    width: 25px;
+    height: 25px;
+  }
+}
+@media (max-width: 560px) {
+  .section-card__toggle[aria-expanded="false"] {
+    padding: 12px 18px;
+  }
+}

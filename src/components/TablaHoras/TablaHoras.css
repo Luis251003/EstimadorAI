@@ -1,0 +1,58 @@
+:is(.tabla-horas-scroll, .factores-tabla-scroll) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+:is(.tabla-horas, .factores-tabla) {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+:is(.tabla-horas, .factores-tabla) :is(thead, tfoot) {
+  background: var(--bg);
+}
+
+:is(.tabla-horas, .factores-tabla) thead th {
+  padding: 10px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 500;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+:is(.tabla-horas, .factores-tabla) tbody :is(td, th) {
+  border-top: 1px solid var(--border);
+  padding: 17px 10px;
+  vertical-align: middle;
+  font-weight: 400;
+}
+
+:is(.tabla-horas, .factores-tabla) :is(tbody, tfoot) th {
+  padding-left: 16px;
+  text-align: left;
+}
+
+:is(.tabla-horas, .factores-tabla)
+  :is(.tabla-horas__numero, .factores-tabla__numero) {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.tabla-horas, .factores-tabla) tfoot :is(th, td) {
+  border-top: 1px solid var(--border);
+  padding: 12px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+:is(.tabla-horas, .factores-tabla) tfoot th {
+  padding-left: 16px;
+}

@@ -1,0 +1,58 @@
+.riesgos-cabecera p {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.riesgos-cabecera > .button {
+  flex-shrink: 0;
+}
+
+.riesgos-tabla__factor {
+  width: 34%;
+}
+
+.riesgos-tabla__col-acciones {
+  width: 12%;
+}
+
+.riesgos-tabla thead th:first-child {
+  padding-left: 16px;
+}
+
+.riesgos-tabla tbody .riesgos-tabla__positivo {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.riesgos-tabla tbody .riesgos-tabla__cero {
+  color: var(--text-secondary);
+}
+
+.riesgos-tabla__fila-seleccionada {
+  background: var(--primary-soft);
+}
+
+.riesgos-tabla .riesgos-tabla__total {
+  color: var(--primary);
+}
+
+.riesgos-tabla .riesgos-tabla__eliminar:hover,
+.riesgos-tabla .riesgos-tabla__eliminar:focus-visible {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.riesgos-detalle .factor-calculo dd {
+  font-weight: 600;
+}
+
+.riesgos-drawer .riesgos-drawer__eliminar {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.riesgos-drawer .riesgos-drawer__eliminar:hover {
+  background: var(--danger-soft);
+}

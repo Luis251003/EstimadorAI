@@ -1,0 +1,231 @@
+.roles-costos-page {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.roles-costos-page__encabezado,
+.roles-costos-tarjeta__encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.roles-costos-page__encabezado h1 {
+  margin: 0 0 6px;
+  outline: none;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.roles-costos-page__encabezado p,
+.roles-costos-tarjeta__encabezado p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.roles-costos-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.roles-costos-kpi,
+.roles-costos-tarjeta {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.roles-costos-kpi {
+  display: grid;
+  min-height: 75px;
+  padding: 12px 13px;
+}
+
+.roles-costos-kpi > div {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+
+.roles-costos-kpi :is(span, small) {
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.roles-costos-kpi strong {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.roles-costos-kpi--costo strong,
+.roles-costos-tabla tfoot .roles-costos-tabla__costo {
+  color: var(--primary);
+}
+
+.roles-costos-tarjeta {
+  overflow: hidden;
+}
+
+.roles-costos-tarjeta__encabezado {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.roles-costos-tarjeta__encabezado h2 {
+  margin: 0 0 3px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.roles-costos-tarjeta__encabezado .button {
+  min-height: 35px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.roles-costos-tarjeta__encabezado .button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.roles-costos-tabla {
+  min-width: 790px;
+}
+
+.roles-costos-tabla__disciplina-col {
+  width: 18%;
+}
+
+.roles-costos-tabla__nombre-col {
+  width: 23%;
+}
+
+.roles-costos-tabla__acciones-col {
+  width: 105px;
+}
+
+.roles-costos-tabla thead th:first-child {
+  padding-left: 16px;
+}
+
+.roles-costos-tabla :is(tbody, tfoot) strong {
+  font-weight: 600;
+}
+
+.roles-costos-tabla tbody :is(td, th) {
+  padding-block: 13px;
+}
+
+.roles-costos-tabla tbody .roles-costos-tabla__disciplina {
+  border-right: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.roles-costos-tabla__disciplina small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.roles-costos-tabla__disciplina .roles-costos-tabla__suma-invalida {
+  color: var(--warning);
+}
+
+.roles-costos-tabla__nombre {
+  overflow-wrap: anywhere;
+}
+
+.roles-costos-tabla__nombre .etiqueta {
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.roles-costos-tabla__atenuado {
+  color: var(--text-secondary);
+}
+.roles-costos-tabla__pendiente {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+.roles-costos-tabla tfoot .is-primary {
+  color: var(--primary);
+}
+.roles-costos-tabla__resaltado {
+  background: var(--danger-soft);
+}
+.roles-delete-modal {
+  width: min(400px, calc(100vw - 32px));
+}
+
+.roles-costos-tabla thead .roles-costos-tabla__acciones-titulo {
+  text-align: right;
+  padding-right: 16px;
+}
+
+.roles-costos-tabla__acciones {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 3px;
+}
+
+.roles-costos-tabla__acciones button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 25px;
+  height: 27px;
+  padding: 3px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.roles-costos-tabla__acciones button:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.roles-costos-tabla__acciones [data-accion="eliminar"]:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+@media (max-width: 1000px) {
+  .roles-costos-page__encabezado {
+    flex-wrap: wrap;
+  }
+
+  .roles-costos-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .roles-costos-page__encabezado {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .roles-costos-tarjeta__encabezado {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

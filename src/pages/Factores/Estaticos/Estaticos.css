@@ -1,0 +1,45 @@
+.tabla-por-equipo col:nth-child(1) {
+  width: 18%;
+}
+.tabla-por-equipo col:nth-child(2) {
+  width: 32%;
+}
+.tabla-por-equipo col:nth-child(3) {
+  width: 12%;
+}
+.tabla-por-equipo col:nth-child(4) {
+  width: 15%;
+}
+.tabla-por-equipo col:nth-child(5) {
+  width: 13%;
+}
+.tabla-por-equipo col:nth-child(6) {
+  width: 10%;
+}
+.estaticos-tabla__categoria,
+.estaticos-tabla__subtotal .estaticos-tabla__desglose {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+.factores-tabla.estaticos-tabla tbody .estaticos-tabla__horas-fila,
+.factores-tabla.estaticos-tabla .estaticos-tabla__subtotal th {
+  font-weight: 600;
+}
+.estaticos-tabla__subtotal {
+  background: var(--bg);
+}
+.estaticos-form__factor {
+  display: grid;
+  gap: 8px;
+}
+.estaticos-form__factor + .estaticos-form__factor {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.estaticos-form__enlace.button {
+  justify-self: start;
+  min-height: 24px;
+  padding: 2px 0;
+  color: var(--primary);
+  font-size: 11px;
+}

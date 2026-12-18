@@ -1,0 +1,381 @@
+.fases-costos-page {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.fases-costos-pestanas {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.fases-costos-pestanas button {
+  min-height: 38px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.fases-costos-pestanas button[aria-selected="true"] {
+  border-bottom-color: var(--primary);
+  color: var(--primary);
+}
+.fases-costos-tabla-scroll {
+  overflow-x: auto;
+}
+.fases-distribucion-tabla {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 11px;
+}
+.fases-distribucion-tabla th,
+.fases-distribucion-tabla td {
+  height: 42px;
+  padding: 8px 10px;
+  border-right: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  vertical-align: middle;
+}
+.fases-distribucion-tabla th:first-child,
+.fases-distribucion-tabla th:nth-child(2) {
+  text-align: left;
+}
+.fases-distribucion-tabla thead th {
+  border-top: 0;
+  color: var(--text-secondary);
+  background: var(--surface);
+  font-size: 10px;
+  font-weight: 600;
+}
+.fases-distribucion-tabla__rol {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.fases-distribucion-tabla__pendiente {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+.fases-distribucion-tabla__gestion {
+  display: block;
+  min-height: 28px;
+  padding: 6px;
+  border-radius: 5px;
+  background: var(--border);
+  color: var(--text-secondary);
+  font-size: 9px;
+  line-height: 1.4;
+}
+.fases-distribucion-tabla__input {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.fases-distribucion-tabla__input input {
+  width: 58px;
+  min-height: 32px;
+  padding: 5px 6px;
+  text-align: right;
+  font-size: 11px;
+}
+.fases-distribucion-tabla__readonly {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.fases-distribucion-tabla__badge {
+  display: inline-flex;
+  min-width: 52px;
+  justify-content: center;
+  padding: 4px 7px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 10px;
+}
+.fases-distribucion-tabla__badge.is-success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.fases-distribucion-tabla__badge.is-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.page-container--phase-costs .stage-footer {
+  padding-inline: 24px;
+}
+@media (max-width: 760px) {
+  .page-container--phase-costs .stage-footer {
+    padding-inline: 12px;
+  }
+  .page-container--phase-costs .stage-footer .button {
+    white-space: normal;
+  }
+}
+
+.fases-costos-page__encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.fases-costos-page__encabezado h1 {
+  margin: 0 0 6px;
+  outline: none;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.fases-costos-page__encabezado p,
+.fases-costos-card__encabezado p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.fases-costos-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fases-costos-kpi,
+.fases-costos-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.fases-costos-kpi {
+  display: grid;
+  min-height: 102px;
+  padding: 14px 16px;
+}
+
+.fases-costos-kpi > div {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+}
+
+.fases-costos-kpi span,
+.fases-costos-kpi small {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.fases-costos-kpi strong {
+  font-size: 23px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.fases-costos-kpi--presupuesto > div {
+  align-content: space-between;
+}
+
+.fases-costos-kpi--presupuesto strong {
+  color: var(--primary);
+}
+
+.fases-costos-kpi--fase strong {
+  font-size: 18px;
+}
+
+.fases-costos-card {
+  overflow: hidden;
+}
+
+.fases-costos-card__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fases-costos-card__encabezado h2 {
+  margin: 0 0 3px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tabla-horas.fases-costos-tabla {
+  min-width: 950px;
+  table-layout: auto;
+}
+
+.fases-costos-tabla__col-rol {
+  width: 27%;
+}
+.fases-costos-tabla__col-total {
+  width: 106px;
+}
+.fases-costos-tabla__col-fase {
+  width: 88px;
+}
+.fases-costos-tabla__col-acciones {
+  width: 64px;
+}
+
+.fases-costos-tabla thead th:first-child {
+  padding-left: 16px;
+}
+.fases-costos-tabla thead th {
+  font-size: 11px;
+}
+
+.fases-costos-tabla .fases-costos-tabla__acciones {
+  padding-inline: 6px;
+  text-align: center;
+}
+
+.fases-costos-tabla tbody :is(th, td) {
+  padding-block: 7px;
+}
+.fases-costos-tabla tbody .fases-costos-tabla__total {
+  font-weight: 600;
+}
+.fases-costos-tabla tbody .fases-costos-tabla__cero {
+  color: var(--text-secondary);
+}
+
+.fases-costos-tabla__rol {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.fases-costos-tabla__rol .etiqueta {
+  flex-shrink: 0;
+}
+
+.fases-costos-tabla tfoot tr.fases-costos-tabla__presupuesto {
+  background: color-mix(in srgb, var(--primary-soft) 58%, var(--surface));
+  color: var(--primary);
+}
+
+.modal--drawer.fases-costos-detalle {
+  width: min(440px, 100vw);
+}
+
+.fases-costos-detalle[open] {
+  animation: fases-costos-entrada 150ms ease-out;
+}
+
+@keyframes fases-costos-entrada {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.modal--drawer.fases-costos-detalle .modal__header h2 {
+  font-size: 17px;
+}
+
+.fases-costos-detalle__seccion + .fases-costos-detalle__seccion {
+  margin-top: 18px;
+}
+
+.fases-costos-detalle__seccion h3 {
+  margin: 0 0 8px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fases-costos-detalle__lista,
+.fases-costos-detalle__comentario {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.fases-costos-detalle__comentario {
+  padding: 11px 12px;
+  background: var(--bg);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.fases-costos-detalle__lista > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 39px;
+  padding: 9px 12px;
+}
+
+.fases-costos-detalle__lista > div + div {
+  border-top: 1px solid var(--border);
+}
+
+.fases-costos-detalle__lista dd {
+  flex-shrink: 0;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+
+.fases-costos-detalle__totales {
+  background: var(--bg);
+}
+
+.fases-costos-detalle__totales > div:first-child dt {
+  color: var(--text-secondary);
+}
+
+.fases-costos-detalle__totales > div:last-child {
+  font-weight: 600;
+}
+
+.fases-costos-detalle__totales > div:last-child dd {
+  color: var(--primary);
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fases-costos-detalle[open] {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .fases-costos-page__encabezado {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .fases-costos-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fases-costos-card__encabezado {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+}

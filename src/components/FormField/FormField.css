@@ -1,0 +1,49 @@
+.form-field {
+  min-width: 0;
+}
+.form-field__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 20px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+.form-field__label-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.form-field__required {
+  color: var(--danger);
+  margin-left: -4px;
+}
+.form-field--error input,
+.form-field--error textarea,
+.form-field--error select,
+.form-field--error .list-editor {
+  border-color: var(--danger);
+}
+.form-field--error .list-editor input {
+  border-color: var(--border);
+}
+.form-field__message {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 5px 0 0;
+  font-size: 11px;
+  color: var(--danger);
+}
+.form-field--warning .list-editor {
+  border-color: var(--warning);
+  background: var(--warning-soft);
+}
+.form-field textarea {
+  display: block;
+}

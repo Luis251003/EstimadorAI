@@ -1,0 +1,18 @@
+.estado-en-desarrollo {
+  display: flex;
+  min-height: 310px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 20px;
+}
+.estado-en-desarrollo > p {
+  margin: 0 0 7px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.estado-en-desarrollo > span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}

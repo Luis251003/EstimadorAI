@@ -1,0 +1,97 @@
+.filter-popover {
+  position: relative;
+  min-width: 0;
+}
+.filter-popover__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  min-height: 36px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.filter-popover__trigger.is-applied {
+  background: var(--primary-soft);
+  border-color: var(--primary-soft-border);
+  color: var(--primary-strong);
+}
+.filter-popover__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  width: 370px;
+  max-width: calc(100vw - 48px);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-modal);
+}
+.filter-popover__panel h2 {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+.filter-popover__options {
+  display: flex;
+  gap: 12px;
+}
+.filter-popover__options > button {
+  flex: 1;
+  min-height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-primary);
+  padding: 4px 9px;
+  font-size: 11px;
+}
+.filter-popover__options > button[aria-pressed="true"] {
+  color: var(--primary-strong);
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+.filter-popover__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+.filter-popover__footer small {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+.filter-popover__footer .button {
+  font-size: 11px;
+  min-height: 28px;
+  padding: 5px 25px;
+  border-radius: 6px;
+}
+@media (max-width: 560px) {
+  .filter-popover__panel {
+    width: 330px;
+    padding: 16px;
+  }
+  .filter-popover__options {
+    gap: 8px;
+  }
+  .filter-popover__footer {
+    gap: 8px;
+  }
+  .filter-popover__footer .button {
+    padding-inline: 17px;
+  }
+}
+.filter-popover__panel.is-right {
+  left: auto;
+  right: 0;
+}

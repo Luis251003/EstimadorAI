@@ -1,0 +1,115 @@
+.stepper {
+  padding: 26px 16px 20px;
+}
+.stepper__group + .stepper__group {
+  margin-top: 20px;
+}
+.stepper__group h2 {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0 0 12px 10px;
+}
+.stepper ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.stepper__item {
+  position: relative;
+}
+.stepper__item:not(:last-child):after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  background: var(--border);
+  top: 39px;
+  bottom: -3px;
+  left: 24px;
+}
+.stepper__item > a,
+.stepper__item > button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  text-decoration: none;
+  color: var(--text-secondary);
+  text-align: left;
+}
+.stepper__indicator {
+  flex: 0 0 29px;
+  height: 29px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+.stepper__copy strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+}
+.stepper__copy small {
+  display: block;
+  font-size: 10px;
+  margin-top: 3px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.stepper__item.is-active > a {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.stepper__item.is-active strong {
+  font-weight: 700;
+}
+.stepper__item.is-active .stepper__indicator {
+  color: var(--surface);
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.stepper__item.is-complete .stepper__indicator {
+  color: var(--success);
+  background: var(--success-soft);
+  border-color: color-mix(in srgb, var(--success) 25%, var(--border));
+}
+.stepper__item.is-locked strong,
+.stepper__item.is-locked small,
+.stepper__item.is-locked .stepper__indicator {
+  color: var(--text-disabled);
+}
+.stepper__hint {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  font-size: 10px;
+  color: var(--text-disabled);
+  padding: 10px;
+  margin-top: 26px;
+}
+.stepper__item.is-outdated .stepper__indicator {
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 25%, var(--border));
+  background: var(--warning-soft);
+}
+.stepper__outdated {
+  display: block;
+  margin-top: 3px;
+  color: var(--warning);
+  font-size: 10px;
+  font-weight: 500;
+}

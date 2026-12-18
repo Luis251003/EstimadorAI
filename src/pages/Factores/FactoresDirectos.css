@@ -1,0 +1,88 @@
+.bloque-directos .factores-bloque__header p {
+  margin: 3px 0 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.estaticos-bloque__acciones {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.estaticos-bloque__acciones > .button {
+  font-size: 12px;
+  min-height: 35px;
+  padding: 7px 12px;
+  border-radius: 6px;
+}
+.estaticos-bloque__acciones > .button svg {
+  width: 14px;
+  height: 14px;
+}
+.factores-tabla.estaticos-tabla {
+  min-width: 850px;
+}
+.estaticos-tabla thead th:first-child,
+.estaticos-tabla tbody td.estaticos-tabla__categoria {
+  padding-left: 16px;
+}
+.factores-tabla.estaticos-tabla tbody :is(td, th) {
+  padding-block: 7px;
+}
+.factores-tabla.estaticos-tabla tbody .estaticos-tabla__nombre {
+  padding-left: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.estaticos-tabla__nombre > .etiqueta {
+  margin-left: 5px;
+  vertical-align: middle;
+}
+.estaticos-tabla__nombre--largo > .etiqueta {
+  display: flex;
+  width: fit-content;
+  margin: 4px 0 0;
+}
+.factores-tabla.estaticos-tabla
+  tbody
+  .estaticos-tabla__fila-cero
+  :is(th, td:not(:last-child)) {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+.factores-tabla.estaticos-tabla tfoot .estaticos-tabla__total {
+  color: var(--primary);
+}
+.factores-tabla.estaticos-tabla tbody .estaticos-tabla__celda-acciones {
+  padding-inline: 4px 8px;
+}
+.estaticos-tabla .factores-tabla__acciones {
+  gap: 2px;
+}
+.estaticos-tabla .factores-tabla__acciones > button {
+  width: 23px;
+}
+.estaticos-tabla .factores-tabla__acciones > button.estaticos-eliminar:hover {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.estaticos-drawer .factor-panel-footer {
+  justify-content: space-between;
+}
+.estaticos-detalle__titulo .etiqueta {
+  display: table;
+  margin: 7px 0 0;
+}
+.factores-tabla .fila-eliminando {
+  background: var(--primary-soft);
+}
+.factores-tabla .fila-eliminando .estaticos-eliminar {
+  color: var(--danger);
+}
+.form-directo fieldset {
+  display: contents;
+}
+.form-directo .factor-panel-section > .factor-panel-section {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}

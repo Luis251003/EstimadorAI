@@ -1,0 +1,400 @@
+.document-selection,
+.extraction-result,
+.extraction-error {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.document-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.document-preserved {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--info-border, var(--primary-soft-border));
+  border-radius: 5px;
+  color: var(--info, var(--primary));
+  background: var(--info-soft, var(--primary-soft));
+  font-size: 12px;
+  line-height: 1.5;
+}
+.document-preserved > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.document-refresh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+.document-file progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--primary);
+}
+.document-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 160px;
+  padding: 22px;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text-secondary);
+  font: inherit;
+  text-align: center;
+}
+button.document-dropzone {
+  cursor: pointer;
+}
+.document-dropzone:hover,
+.document-dropzone--dragging {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.document-dropzone__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.document-dropzone strong {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.document-dropzone small {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.document-dropzone .document-dropzone__select {
+  min-height: 30px;
+  border-color: var(--primary);
+  color: var(--primary);
+  font-size: 11px;
+  padding: 5px 13px;
+}
+.document-selection .document-dropzone {
+  min-height: 196px;
+}
+.document-selection__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  color: var(--danger);
+  font-size: 12px;
+}
+.document-selection__error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.document-file {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  min-width: 0;
+}
+.document-file__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.document-file__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 25px;
+  height: 30px;
+  color: var(--primary);
+}
+.document-file__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.document-file__info strong {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.document-file__info > span {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+.document-file .button {
+  min-height: 28px;
+  padding: 4px;
+  gap: 5px;
+  font-size: 11px;
+}
+.document-file .button svg {
+  width: 13px;
+  height: 13px;
+}
+.extraction-result progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--border);
+  accent-color: var(--primary);
+}
+.extraction-result progress::-webkit-progress-bar {
+  background: var(--border);
+  border-radius: 8px;
+}
+.extraction-result progress::-webkit-progress-value {
+  background: var(--primary);
+  border-radius: 8px;
+}
+.document-file--error {
+  border-color: color-mix(in srgb, var(--warning) 30%, var(--border));
+  background: var(--warning-soft);
+}
+.document-file--error .document-file__icon,
+.document-file--error .document-file__info > span {
+  color: var(--warning);
+}
+.extraction-progress__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.extraction-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--text-secondary);
+}
+.extraction-step > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+.extraction-step strong {
+  font-size: 12px;
+  font-weight: 400;
+}
+.extraction-step__dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-disabled);
+  outline: 1px solid var(--border);
+  outline-offset: 5px;
+}
+.extraction-step--active {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: var(--primary-soft-border);
+}
+.extraction-step--complete {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+.extraction-step--complete > span {
+  width: 21px;
+  height: 21px;
+  border: 1px solid var(--success);
+  border-radius: 50%;
+  color: var(--success);
+  background: var(--success-soft);
+}
+.extraction-progress__hint {
+  margin: 22px 0 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.modal__footer:has(> .extraction-cancel) {
+  display: block;
+  padding: 0;
+}
+.extraction-cancel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--warning-soft);
+  border-top: 1px solid color-mix(in srgb, var(--warning) 25%, var(--border));
+}
+.extraction-cancel__copy {
+  min-width: 0;
+}
+.extraction-cancel__copy strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.extraction-cancel__copy strong svg {
+  flex-shrink: 0;
+  color: var(--warning);
+}
+.extraction-cancel__copy p {
+  margin: 6px 0 0;
+  color: var(--warning);
+  font-size: 11px;
+}
+.extraction-cancel__actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.extraction-cancel__actions .button {
+  font-size: 11px;
+  padding-inline: 9px;
+}
+.extraction-cancel__actions .extraction-cancel__confirm {
+  color: var(--danger);
+}
+.extraction-result {
+  gap: 10px;
+}
+.extraction-result__summary,
+.extraction-result__metric,
+.extraction-result__preserved,
+.extraction-result__notice {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 12px;
+  font-size: 12px;
+}
+.extraction-result__summary {
+  background: var(--bg);
+}
+.extraction-result__summary > div,
+.extraction-result__metric,
+.extraction-result__preserved,
+.extraction-result__notice > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.extraction-result__summary > div {
+  margin-bottom: 9px;
+}
+.extraction-result__summary svg,
+.extraction-result__metric svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.extraction-result__percentage {
+  margin-left: auto;
+  color: var(--primary);
+  font-size: 11px;
+}
+.extraction-result__metric,
+.extraction-result__preserved {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+.extraction-result__metric strong,
+.extraction-result__preserved strong,
+.extraction-result__summary strong {
+  font-weight: 500;
+}
+.extraction-result__preserved svg {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+.extraction-result__notice > div {
+  font-size: 12px;
+}
+.extraction-result__notice strong {
+  font-weight: 500;
+}
+.extraction-result__notice svg {
+  flex-shrink: 0;
+}
+.extraction-result__notice ul {
+  margin: 7px 0 0;
+  padding-left: 33px;
+  color: var(--text-primary);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.extraction-result__notice--warning {
+  background: var(--warning-soft);
+  border-color: color-mix(in srgb, var(--warning) 30%, var(--border));
+  color: var(--warning);
+}
+.extraction-result__notice--danger {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 25%, var(--border));
+  color: var(--danger);
+}
+.extraction-error p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+@media (max-width: 600px) {
+  .document-dropzone {
+    padding: 18px;
+    min-height: 160px;
+  }
+  .document-selection .document-dropzone {
+    min-height: 180px;
+  }
+  .extraction-cancel {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px 18px;
+  }
+  .extraction-cancel__actions {
+    align-self: flex-end;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .extraction-cancel__actions .button {
+    flex: initial;
+  }
+  .extraction-result__summary > div {
+    flex-wrap: wrap;
+  }
+}

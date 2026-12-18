@@ -1,0 +1,163 @@
+.roles-drawer.modal--drawer {
+  width: min(440px, 100vw);
+}
+
+.roles-drawer__secciones {
+  display: grid;
+  gap: 18px;
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.roles-drawer__secciones h3,
+.roles-drawer__notas .form-field__label {
+  margin: 0 0 9px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.roles-drawer__notas .form-field__label {
+  min-height: 0;
+}
+
+.roles-drawer__secciones .form-field + .form-field {
+  margin-top: 10px;
+}
+
+.roles-drawer__campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.roles-drawer__campos .form-field + .form-field {
+  margin-top: 0;
+}
+
+.roles-drawer input[readonly] {
+  background: var(--bg);
+  color: var(--text-secondary);
+}
+
+.roles-drawer__secciones .notice {
+  margin: 10px 0 0;
+}
+
+.roles-drawer__suma-valida {
+  border-color: color-mix(in srgb, var(--success) 24%, var(--border));
+  background: var(--success-soft);
+}
+
+.roles-drawer__suma-valida svg {
+  color: var(--success);
+}
+.roles-drawer__suma-invalida {
+  border-color: color-mix(in srgb, var(--danger) 24%, var(--border));
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.roles-drawer__ayuda {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.roles-drawer__comentario,
+.roles-drawer__calculo {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.roles-drawer__comentario {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.roles-drawer__calculo p {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+.roles-drawer__calculo--vivo {
+  display: grid;
+  gap: 2px;
+  min-height: 58px;
+  align-content: center;
+  background: var(--bg);
+}
+.roles-drawer__calculo--vivo strong {
+  font-size: 15px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.roles-drawer__calculo--vivo small {
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.roles-drawer__datos {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.roles-drawer__datos > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.roles-drawer__datos dt {
+  color: var(--text-secondary);
+}
+
+.roles-drawer__datos dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.roles-drawer__datos .roles-drawer__total {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.roles-drawer__total dt {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.roles-drawer__total dd {
+  color: var(--primary);
+  font-size: 16px;
+}
+
+.roles-drawer__acciones {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.roles-drawer__acciones .button {
+  min-height: 36px;
+  padding: 8px 14px;
+  font-size: 12px;
+}

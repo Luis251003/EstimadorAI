@@ -1,0 +1,67 @@
+.testing-bloque .factores-bloque__header p {
+  margin: 3px 0 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.factores-tabla.testing-tabla {
+  min-width: 740px;
+}
+.testing-tabla col:nth-child(1) {
+  width: 43%;
+}
+.testing-tabla col:nth-child(2) {
+  width: 21%;
+}
+.testing-tabla col:nth-child(3) {
+  width: 12%;
+}
+.testing-tabla col:nth-child(4) {
+  width: 12%;
+}
+.testing-tabla col:nth-child(5) {
+  width: 12%;
+}
+.testing-tabla thead th:first-child {
+  padding-left: 16px;
+}
+.factores-tabla.testing-tabla tbody td,
+.factores-tabla.testing-tabla tbody th {
+  padding-block: 11px;
+}
+.testing-tabla .testing-tabla__porcentaje {
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.testing-tabla .testing-tabla__base {
+  color: var(--text-secondary);
+}
+.testing-tabla .testing-tabla__total {
+  color: var(--primary);
+}
+.testing-tabla tbody td:last-child {
+  padding-inline: 4px;
+}
+.testing-tabla .factores-tabla__acciones > button.testing-eliminar:hover {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.testing-eliminar__bloqueado {
+  display: inline-flex;
+  cursor: help;
+}
+.testing-tabla .testing-eliminar__bloqueado > button {
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 27px;
+  padding: 3px;
+  border: 0;
+  background: transparent;
+  color: var(--text-disabled);
+}
+.testing-drawer .factor-panel-footer {
+  justify-content: space-between;
+}

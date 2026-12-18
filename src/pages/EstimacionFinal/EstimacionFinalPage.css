@@ -1,0 +1,101 @@
+.estimacion-final .factores-pestanas {
+  margin-bottom: 0;
+}
+.estimacion-final [role="tabpanel"] {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.estimacion-final .stage-footer {
+  padding-inline: 24px;
+}
+.estimacion-final .ef-kpis {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.ef-kpis .fases-costos-kpi > div {
+  align-content: space-between;
+  gap: 4px;
+}
+.ef-kpis .fases-costos-kpi strong {
+  font-size: clamp(18px, 1.6vw, 23px);
+}
+.ef-kpis .fases-costos-kpi:not(:first-child) strong {
+  align-self: center;
+  padding-bottom: 8px;
+}
+
+.estimacion-final .ef-tabla {
+  table-layout: auto;
+  min-width: 790px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.estimacion-final .ef-tabla tr > * {
+  padding: 13px 8px;
+  text-align: right;
+  white-space: nowrap;
+}
+.estimacion-final .ef-tabla tr > :first-child {
+  padding-left: 16px;
+  text-align: left;
+  white-space: normal;
+  width: 30%;
+}
+.estimacion-final .ef-tabla tr > :last-child {
+  padding-right: 16px;
+}
+.estimacion-final .ef-tabla thead th {
+  font-size: 11px;
+  padding-block: 10px;
+}
+.estimacion-final .ef-tabla tbody tr > th {
+  padding-left: 24px;
+}
+.estimacion-final .ef-tabla tfoot :is(th, td) {
+  font-weight: 700;
+  font-size: 12px;
+}
+.estimacion-final .ef-tabla .ef-cero {
+  color: var(--text-secondary);
+}
+.estimacion-final .ef-tabla .ef-maximo {
+  font-weight: 700;
+  color: var(--primary);
+}
+.estimacion-final .ef-ftes tfoot {
+  background: var(--primary-soft);
+}
+.estimacion-final .ef-ftes tfoot td {
+  font-weight: 400;
+}
+.estimacion-final .ef-costo tr > :first-child {
+  width: 22%;
+  min-width: 160px;
+}
+.estimacion-final .ef-ftes tr > :first-child {
+  width: 23%;
+}
+.estimacion-final .ef-ftes thead th {
+  white-space: normal;
+}
+@media (max-width: 1160px) {
+  .estimacion-final .ef-tabla {
+    font-size: 12px;
+  }
+  .estimacion-final .fases-costos-card__encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 900px) {
+  .estimacion-final .ef-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .estimacion-final .fases-costos-page__encabezado {
+    flex-wrap: wrap;
+  }
+  .estimacion-final .stage-footer {
+    padding-inline: 12px;
+  }
+}

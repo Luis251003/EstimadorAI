@@ -1,0 +1,249 @@
+.analisis-page {
+  min-width: 0;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.analisis-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 20px;
+  row-gap: 20px;
+  margin-bottom: 24px;
+}
+.analisis-header__text {
+  min-width: 0;
+}
+.analisis-header h1 {
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  margin: 0 0 6px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.analisis-header p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 620px;
+}
+.analisis-header > .button {
+  grid-column: 1/-1;
+  justify-self: start;
+  font-size: 12px;
+}
+.analisis-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-soft-border);
+  border-radius: 20px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.analisis-modules {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.analisis-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+.analisis-name-field {
+  max-width: calc(50% - 10px);
+}
+.analisis-description {
+  min-height: 84px;
+}
+.analisis-page .form-field textarea {
+  min-height: 62px;
+}
+.necesidades-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.necesidades-list:empty {
+  display: none;
+}
+.necesidades-required {
+  font-size: 11px;
+  color: var(--danger);
+  margin: 0;
+}
+.necesidades-add {
+  justify-self: start;
+  color: var(--primary);
+  border-color: var(--primary);
+  font-size: 12px;
+}
+.necesidad-card {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  min-width: 0;
+}
+.necesidad-card--expanded {
+  border-color: var(--primary-soft-border);
+}
+.necesidad-card__header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 5px;
+}
+.necesidad-card__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  min-width: 0;
+  flex: 1;
+  padding: 4px 0;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+.necesidad-card__number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-soft);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--primary);
+}
+.necesidad-card--expanded .necesidad-card__number {
+  background: var(--primary);
+  color: var(--surface);
+}
+.necesidad-card__name {
+  font-size: 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.necesidad-card__toggle > .etiqueta {
+  margin-left: 2px;
+}
+.necesidad-chevron {
+  color: var(--text-secondary);
+  transition: transform 0.15s;
+  flex-shrink: 0;
+}
+.necesidad-chevron--open {
+  transform: rotate(180deg);
+}
+.necesidad-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 18px 16px;
+  border-top: 1px solid var(--border);
+}
+.necesidad-card__body[hidden] {
+  display: none;
+}
+.necesidad-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+.necesidad-menu > .icon-button[aria-expanded="true"] {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.necesidad-menu > .icon-button svg {
+  transform: rotate(90deg);
+}
+.necesidad-menu__items {
+  position: absolute;
+  right: 0;
+  top: 36px;
+  z-index: 4;
+  width: 170px;
+  padding: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+.necesidad-menu__items button {
+  background: transparent;
+  border: 0;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  font-size: 12px;
+  color: var(--text-primary);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.necesidad-menu__items button:first-child {
+  background: var(--primary-soft);
+}
+.necesidad-menu__items button:hover {
+  background: var(--primary-soft);
+}
+.necesidad-menu__items .necesidad-menu__delete {
+  color: var(--danger);
+}
+@media (max-width: 900px) {
+  .analisis-header {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .analisis-phase {
+    justify-self: start;
+    grid-row: 1;
+  }
+  .analisis-header > .button {
+    grid-column: 1;
+  }
+}
+@media (max-width: 700px) {
+  .analisis-header h1 {
+    font-size: 24px;
+  }
+  .analisis-fields-grid {
+    grid-template-columns: 1fr;
+  }
+  .analisis-name-field {
+    max-width: none;
+  }
+  .necesidad-card__body {
+    padding: 16px;
+  }
+  .necesidad-card__toggle {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .necesidad-card__name {
+    flex: 1;
+  }
+  .necesidad-card__toggle > .etiqueta {
+    font-size: 9px;
+  }
+  .analisis-header > .button {
+    max-width: 100%;
+    font-size: 11px;
+  }
+  .necesidad-menu__items {
+    width: 150px;
+  }
+}

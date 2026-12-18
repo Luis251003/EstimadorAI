@@ -1,0 +1,74 @@
+.tabla-por-etapas col:nth-child(1) {
+  width: 32%;
+}
+.tabla-por-etapas col:nth-child(2) {
+  width: 10%;
+}
+.tabla-por-etapas col:nth-child(n + 3):nth-child(-n + 8) {
+  width: 8%;
+}
+.tabla-por-etapas col:last-child {
+  width: 10%;
+}
+.factores-tabla.tabla-por-etapas tbody .estaticos-tabla__nombre {
+  padding-left: 16px;
+}
+.factores-tabla.tabla-por-etapas tfoot .estaticos-tabla__desglose {
+  font-size: 11px;
+  font-weight: 400;
+}
+.ito-detalle__etapas {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.ito-detalle__etapas > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.ito-detalle__etapas > div + div {
+  border-top: 1px solid var(--border);
+}
+.ito-detalle__etapas dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.ito-form__etapas > .form-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px;
+  gap: 4px 8px;
+  align-items: center;
+}
+.ito-form__etapas .form-field__label {
+  margin: 0;
+}
+.ito-form__etapas .form-field__message {
+  grid-column: 1/-1;
+  justify-self: end;
+  margin: 0;
+}
+.ito-form__etapas .factor-form__porcentaje > input {
+  min-height: 26px;
+  text-align: right;
+}
+.factores-tabla.tabla-por-etapas .ito-cero {
+  color: var(--text-secondary);
+}
+.factores-tabla.tabla-por-etapas tr > :first-child {
+  padding-left: 16px;
+}
+.factores-tabla.tabla-por-etapas .factores-tabla__numero {
+  padding-inline: 4px;
+}
+.ito-form__etapas {
+  display: grid;
+  gap: 8px;
+}
+.tabla-por-etapas .estaticos-tabla__horas-fila {
+  font-weight: 600;
+}

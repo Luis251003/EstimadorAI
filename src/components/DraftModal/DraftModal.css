@@ -1,0 +1,123 @@
+.draft-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.draft-search > svg {
+  position: absolute;
+  left: 12px;
+  color: var(--text-disabled);
+}
+.draft-search > input {
+  padding-left: 38px !important;
+  width: 100%;
+}
+.draft-list {
+  min-height: 190px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.draft-empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  min-height: 190px;
+  color: var(--text-secondary);
+}
+.draft-empty > svg {
+  color: var(--text-disabled);
+}
+.draft-empty h3 {
+  font-size: 14px;
+  margin: 2px 0;
+}
+.draft-empty p {
+  font-size: 12px;
+  margin: 0;
+  max-width: 330px;
+}
+.draft-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+}
+.draft-row__delete {
+  flex-shrink: 0;
+}
+.draft-row__delete:hover,
+.draft-row__delete:focus-visible {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.draft-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  background: var(--surface);
+  padding: 16px 8px;
+  border: 0;
+  color: var(--text-secondary);
+}
+.draft-item:not(.draft-item--blocked):hover {
+  background: var(--bg);
+}
+.draft-item__icon {
+  width: 38px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.draft-item__copy {
+  min-width: 0;
+  flex: 1;
+}
+.draft-item strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.draft-item small {
+  display: block;
+  font-size: 11px;
+  margin-top: 5px;
+}
+.draft-item--blocked .draft-item__icon {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.draft-item .draft-item__warning {
+  color: var(--danger);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.draft-item > .pill {
+  font-size: 10px;
+}
+@media (max-width: 480px) {
+  .draft-item > .pill {
+    display: none;
+  }
+  .draft-item {
+    gap: 8px;
+  }
+  .draft-item small {
+    font-size: 10px;
+  }
+}

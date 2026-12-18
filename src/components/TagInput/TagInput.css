@@ -1,0 +1,54 @@
+.tag-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 9px;
+  background: var(--surface);
+}
+.tag-input:focus-within {
+  border-color: var(--primary);
+}
+.tag-input > input {
+  flex: 1 1 100px;
+  min-width: 80px;
+  width: auto;
+  min-height: 26px;
+  border: 0;
+  border-radius: 0;
+  padding: 2px;
+  font-size: 12px;
+  background: transparent;
+  outline: none !important;
+}
+.tag-input__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 2px 6px 2px 8px;
+  border: 1px solid var(--primary-soft-border);
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.tag-input__tag button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--primary-strong);
+}
+.tag-input__tag button:hover {
+  background: var(--primary-soft-border);
+}

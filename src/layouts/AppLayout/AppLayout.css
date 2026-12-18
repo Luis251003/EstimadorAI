@@ -1,0 +1,20 @@
+.app-layout {
+  height: 100dvh;
+  overflow: hidden;
+}
+.app-layout__workspace {
+  min-width: 0;
+}
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--primary);
+}
+.skip-link:focus {
+  top: 12px;
+}

@@ -1,0 +1,45 @@
+.page-container {
+  position: fixed;
+  top: var(--navbar-height);
+  bottom: var(--footer-height);
+  left: calc(var(--rail-width) + var(--stepper-width));
+  right: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 36px 64px 40px;
+  scrollbar-gutter: stable;
+}
+.page-container:focus {
+  outline: none;
+}
+@media (max-width: 1100px) {
+  .page-container {
+    padding-inline: 32px;
+  }
+}
+@media (max-width: 1000px) {
+  .page-container {
+    left: 282px;
+    padding: 26px 24px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --navbar-height: 64px;
+    --footer-height: 98px;
+  }
+  .page-container {
+    left: 0;
+    padding: 24px 16px 30px;
+  }
+}
+.page-container--requirements {
+  padding-inline: 24px;
+}
+.page-container--factors,
+.page-container--summary {
+  padding-inline: 24px;
+}
+.page-container--phase-costs {
+  padding-inline: 24px;
+}

@@ -1,0 +1,149 @@
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--navbar-height);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px 0 20px;
+}
+.navbar__brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 16px;
+  letter-spacing: -0.6px;
+  font-weight: 700;
+}
+.navbar__brand svg {
+  color: var(--primary);
+}
+.navbar__context {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+}
+.navbar__estimate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 13px;
+  background: var(--bg);
+  font-size: 12px;
+  min-width: 0;
+  max-width: 33vw;
+  white-space: nowrap;
+}
+.navbar__estimate-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.navbar__dot {
+  width: 7px;
+  height: 7px;
+  background: var(--primary);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.navbar__actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.navbar__user {
+  position: relative;
+}
+.navbar__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+.navbar__menu {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  min-width: 190px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-modal);
+  border-radius: 10px;
+  padding: 7px;
+  z-index: 30;
+}
+.navbar__menu > span {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+.navbar__menu > button {
+  width: 100%;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+.navbar__menu > button:hover {
+  background: var(--bg);
+}
+@media (max-width: 1000px) {
+  .navbar__estimate {
+    max-width: 22vw;
+  }
+  .navbar {
+    padding-right: 18px;
+  }
+}
+@media (max-width: 800px) {
+  .navbar__context {
+    position: absolute;
+    top: 100%;
+    left: 12px;
+  }
+  .navbar__estimate {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .navbar {
+    height: 64px;
+    padding: 0 12px;
+    gap: 10px;
+  }
+  .navbar__brand {
+    font-size: 16px;
+  }
+  .navbar__brand > span {
+    display: none;
+  }
+  .navbar__actions {
+    gap: 8px;
+  }
+  .navbar__actions > .button {
+    font-size: 11px;
+    padding-inline: 10px;
+  }
+}

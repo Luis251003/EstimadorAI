@@ -1,0 +1,303 @@
+.modal--drawer.factor-drawer {
+  width: min(440px, 100vw);
+}
+.factor-form,
+.factor-detalle {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.factor-panel-section {
+  padding: 0 0 14px;
+  min-width: 0;
+}
+.factor-panel-section + .factor-panel-section {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.factor-panel-section:last-child {
+  padding-bottom: 0;
+}
+.factor-panel-section h3 {
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.factor-form .factor-panel-section {
+  display: grid;
+  gap: 10px;
+}
+.factor-form .factor-panel-section h3 {
+  margin-bottom: 0;
+}
+.factor-form .form-field__label {
+  min-height: 16px;
+  font-size: 11px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.factor-form .form-field__label-name {
+  gap: 4px;
+}
+.factor-form input,
+.factor-form select,
+.factor-form textarea {
+  font-size: 12px;
+  min-height: 32px;
+  padding: 6px 9px;
+  border-radius: 5px;
+}
+.factor-form textarea {
+  line-height: 1.45;
+}
+.factor-form__grupo {
+  background: var(--bg);
+  color: var(--text-secondary);
+}
+.factor-form__porcentaje {
+  position: relative;
+}
+.factor-form__porcentaje > input {
+  padding-right: 27px;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.factor-form__porcentaje > input::-webkit-inner-spin-button,
+.factor-form__porcentaje > input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.factor-form__porcentaje > span {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 12px;
+  color: var(--text-disabled);
+}
+.factor-form__ayuda {
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.factor-form__distribucion {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.factor-form__distribucion--invalida input {
+  border-color: var(--danger);
+}
+.factor-form__suma {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  color: var(--danger);
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 0;
+}
+.factor-form__suma svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.factor-form__suma--valida {
+  color: var(--success);
+}
+.factor-detalle__datos {
+  margin: 0;
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+}
+.factor-detalle__datos > div {
+  min-width: 0;
+}
+.factor-detalle__datos dt {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  margin: 0 0 4px;
+}
+.factor-detalle__datos dd {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.factor-detalle__nombre {
+  font-weight: 600;
+}
+.factor-detalle__distribucion {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.factor-detalle__full {
+  grid-column: 1/-1;
+}
+.factor-detalle__comentario {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 12px;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.factor-calculo {
+  padding: 12px;
+  border: 1px solid var(--primary-soft-border);
+  border-radius: 6px;
+  background: var(--primary-soft);
+}
+.factor-calculo dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.factor-calculo dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.factor-calculo dt {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.factor-calculo dd {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+  margin: 0;
+}
+.factor-calculo__total {
+  padding-top: 8px;
+  border-top: 1px solid var(--primary-soft-border);
+}
+.factor-calculo__total dt {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.factor-calculo__total dd {
+  color: var(--primary);
+  font-weight: 600;
+}
+.factor-calculo--resumen {
+  background: var(--bg);
+  border-color: var(--border);
+}
+.factor-calculo--resumen .factor-calculo__total {
+  border-color: var(--border);
+}
+.factor-calculo__unico dt {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.factor-calculo__unico dd {
+  font-weight: 600;
+  color: var(--primary);
+}
+.factor-calculo__equipos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.factor-calculo__equipos > div {
+  padding: 9px;
+  border: 1px solid var(--primary-soft-border);
+  border-radius: 5px;
+  background: var(--surface);
+  min-width: 0;
+}
+.factor-calculo__equipos span {
+  display: block;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.factor-calculo__equipos strong {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 3px;
+  color: var(--text-primary);
+}
+.factor-calculo p {
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 10px 0 0;
+}
+.factor-panel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.factor-panel-footer--detalle {
+  justify-content: space-between;
+}
+.factor-panel-footer .button {
+  font-size: 12px;
+  min-height: 36px;
+  padding: 8px 13px;
+}
+.factor-panel-error {
+  padding: 12px;
+  margin-top: 16px;
+  border: 1px solid color-mix(in srgb, var(--danger) 25%, var(--border));
+  border-radius: 6px;
+  background: var(--danger-soft);
+}
+.factor-panel-error > p {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--danger);
+}
+.factor-panel-error > p svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.factor-panel-error .button {
+  font-size: 12px;
+  min-height: 32px;
+}
+@media (max-width: 420px) {
+  .factor-form__distribucion {
+    gap: 8px;
+  }
+  .factor-calculo dl > div {
+    font-size: 10px;
+  }
+  .factor-calculo__equipos {
+    gap: 6px;
+  }
+  .factor-calculo__equipos > div {
+    padding: 8px;
+  }
+  .factor-panel-footer .button {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+}

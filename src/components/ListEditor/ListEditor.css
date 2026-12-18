@@ -1,0 +1,75 @@
+.list-editor {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-width: 0;
+  background: var(--surface);
+}
+.list-editor__add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.list-editor__add input {
+  min-width: 0;
+  flex: 1;
+  min-height: 34px;
+  padding: 7px 10px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+.list-editor__button {
+  flex-shrink: 0;
+  min-height: 34px !important;
+  padding: 7px 12px !important;
+  font-size: 12px !important;
+  border-radius: 5px !important;
+  font-weight: 400 !important;
+  gap: 5px !important;
+}
+.list-editor__button svg {
+  width: 13px;
+  height: 13px;
+}
+.list-editor__list {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  padding: 0;
+  margin: 0;
+}
+.list-editor__list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 8px 4px 11px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.list-editor__list li > span {
+  flex: 1;
+  min-width: 0;
+}
+.list-editor__list .icon-button {
+  width: 24px;
+  height: 24px;
+  color: var(--text-secondary);
+}
+.form-field--error .list-editor {
+  border-color: var(--danger);
+}
+@media (max-width: 450px) {
+  .list-editor {
+    padding: 8px;
+  }
+  .list-editor__button {
+    padding-inline: 8px !important;
+  }
+}

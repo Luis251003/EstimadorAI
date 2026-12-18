@@ -1,0 +1,307 @@
+.dias-gestion .factores-pestanas {
+  margin-bottom: 6px;
+}
+.dias-gestion [role="tabpanel"] {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.dias-gestion .fases-costos-card__encabezado {
+  padding: 12px 16px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dias-gestion .fases-costos-card__encabezado h2 {
+  margin: 0;
+}
+.dias-gestion .stage-footer {
+  padding-inline: 24px;
+}
+
+.dg-kpis,
+.dg-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.dg-tarjetas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dg-kpis .fases-costos-kpi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 80px;
+}
+.dg-kpis .fases-costos-kpi strong {
+  font-size: 18px;
+}
+.dg-kpis .fases-costos-kpi:last-child strong {
+  font-size: 14px;
+  color: var(--primary);
+}
+.dg-kpis svg {
+  box-sizing: content-box;
+  flex-shrink: 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.dias-gestion .tabla-horas {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.dias-gestion .tabla-horas thead th {
+  font-size: 11px;
+  vertical-align: middle;
+}
+.dias-gestion .dg-dias {
+  min-width: 812px;
+}
+.dias-gestion .dg-dias :is(th, td) {
+  height: 60px;
+  padding: 8px 4px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.dias-gestion .dg-dias thead th {
+  height: 38px;
+}
+.dias-gestion .dg-dias tr th:first-child {
+  width: 17%;
+  text-align: left;
+  padding-left: 16px;
+}
+.dias-gestion .dg-dias tr > :last-child {
+  width: 7%;
+}
+.dias-gestion .dg-dias tbody tr > :is(:nth-child(2), :last-child) {
+  color: var(--text-disabled);
+}
+.dias-gestion .dg-dias .dg-mayor,
+.dias-gestion .dg-dias tfoot {
+  background: var(--primary-soft);
+  font-weight: 700;
+}
+.dias-gestion .dg-dias .dg-mayor {
+  color: var(--primary);
+}
+.dias-gestion .dg-dias .etiqueta {
+  display: flex;
+  width: fit-content;
+  margin: 4px auto 0;
+  padding: 2px 4px;
+  white-space: normal;
+  background: var(--surface);
+  font-size: 10px;
+}
+.dias-gestion .tabla-horas tfoot td:last-child {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.dias-gestion .dg-dias tfoot td {
+  padding-block: 12px;
+}
+.dg-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 0;
+  text-decoration: none;
+}
+.dg-enlace:hover {
+  text-decoration: underline;
+}
+.dg-capacidad {
+  padding: 12px 16px;
+  font-size: 13px;
+}
+.dg-capacidad ul {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0;
+  margin: 0;
+}
+.dg-capacidad li,
+.dg-jornada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dg-capacidad li {
+  padding: 8px 10%;
+}
+.dg-capacidad li + li,
+.dg-jornada,
+.dg-nota {
+  border-top: 1px solid var(--border);
+}
+.dg-jornada {
+  padding-top: 10px;
+}
+.dg-capacidad p {
+  margin: 12px 0;
+}
+.dg-capacidad p,
+.dg-nota {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.dg-nota {
+  margin: 0;
+  padding: 12px 16px;
+}
+.dg-capacidad .form-field {
+  max-width: 55%;
+  text-align: right;
+}
+
+.dg-equipo {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.dg-equipo thead th {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 12px 5px 0;
+}
+.dg-equipo tr th:first-child {
+  text-align: left;
+  padding-left: 16px;
+  overflow-wrap: anywhere;
+}
+.dg-equipo tbody th {
+  font-weight: 400;
+}
+.dg-equipo tr > :last-child {
+  text-align: right;
+  padding-right: 16px;
+  width: 20%;
+}
+.dg-equipo tbody td {
+  height: 54px;
+}
+.dg-equipo tr > :nth-child(2) {
+  width: 22%;
+}
+.dias-gestion .dg-gestion {
+  min-width: 660px;
+}
+.dias-gestion .dg-gestion tr > :first-child {
+  width: 32%;
+  padding-left: 12%;
+}
+.dias-gestion .dg-gestion tr > :nth-child(2) {
+  width: 12%;
+  text-align: right;
+}
+.dias-gestion .dg-gestion tr > :nth-child(3) {
+  width: 29%;
+}
+.dias-gestion .dg-gestion tr > :last-child {
+  padding-right: 12%;
+  text-align: right;
+}
+.dias-gestion .dg-gestion tbody :is(th, td) {
+  padding-block: 10px;
+  height: 50px;
+}
+
+.dias-gestion .form-field__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.dias-gestion .form-field__message {
+  font-size: 10px;
+  font-weight: 400;
+  text-align: left;
+}
+.dias-gestion .form-field__message svg {
+  flex-shrink: 0;
+}
+.dg-campo {
+  position: relative;
+  width: 78px;
+  max-width: 100%;
+  display: inline-block;
+}
+.dg-campo input {
+  width: 100%;
+  min-height: 0;
+  height: 28px;
+  padding: 4px 9px;
+  text-align: right;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+.dg-campo input::-webkit-inner-spin-button,
+.dg-campo input::-webkit-outer-spin-button {
+  appearance: none;
+}
+.dg-dias .dg-campo {
+  width: 58px;
+}
+.dg-dias .dg-campo input {
+  text-align: center;
+  border-color: var(--primary-soft-border);
+}
+.dg-campo input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.dg-campo--porcentaje input {
+  padding-right: 23px;
+}
+.dg-campo--porcentaje span {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 12px;
+}
+@media (max-width: 1120px) {
+  .dg-tarjetas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dg-kpis .fases-costos-kpi {
+    padding-inline: 10px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .dg-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dias-gestion .stage-footer {
+    padding-inline: 12px;
+  }
+  .dias-gestion .fases-costos-page__encabezado {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dg-capacidad li {
+    padding-inline: 12px;
+  }
+}

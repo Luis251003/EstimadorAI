@@ -1,0 +1,50 @@
+.icon-rail {
+  position: fixed;
+  top: var(--navbar-height);
+  bottom: 0;
+  left: 0;
+  width: var(--rail-width);
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 22px 6px;
+  gap: 10px;
+}
+.icon-rail > button,
+.icon-rail > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  width: 58px;
+  min-height: 54px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.icon-rail > button > span,
+.icon-rail > a > span {
+  font-size: 9px;
+}
+.icon-rail > a.is-active {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.icon-rail > button:disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+.icon-rail__bottom {
+  margin-top: auto;
+  color: var(--primary);
+}
+@media (max-width: 760px) {
+  .icon-rail {
+    display: none;
+  }
+}
