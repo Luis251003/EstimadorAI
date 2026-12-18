@@ -32,11 +32,8 @@ export function acumularFactores(base: Horas, esfuerzos: Record<TabId, Horas>) {
 }
 
 export function calcularPestanasFactores(estado: EstadoEstimacion) {
-  const { esfuerzo, cantidad, validos } = sumarRequerimientos(
-    estado.requerimientos,
-    estado.analisis.lenguaje,
-  );
-  const base = cantidad > 0 && cantidad === validos ? esfuerzo : null;
+  const { esfuerzo, cantidad } = sumarRequerimientos(estado.requerimientos);
+  const base = cantidad && Number.isFinite(esfuerzo) ? esfuerzo : null;
   const comunes = resumirFactores(estado.factores, esfuerzo);
   const testing = calcularTesting(estado.actividadesTesting, base);
   const estaticos = calcularEstaticos(estado.estaticos);

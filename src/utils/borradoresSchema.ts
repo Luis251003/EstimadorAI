@@ -18,6 +18,7 @@ import { parsearRequerimientos } from "@/utils/requerimientosSchema";
 import { parsearFactores } from "@/utils/factoresSchema";
 import { parsearRolesGestion } from "@/utils/gestionSchema";
 import { parsearActividadesTesting } from "@/utils/testingSchema";
+import { leerEvaluacionTesting } from "@/utils/testingAgenteSchema";
 import { leerFactoresDirectos } from "@/utils/factoresDirectosSchema";
 import { parsearRiesgos } from "@/utils/riesgosSchema";
 import { parsearRolesCostos } from "@/utils/rolesCostosSchema";
@@ -360,8 +361,15 @@ export function parsearEstadoEstimacion(valor: unknown): EstadoEstimacion {
     gestionInicializada:
       valor.gestionInicializada === true || rolesGestion.length > 0,
     actividadesTesting,
+    ...(valor.evaluacionTesting === undefined
+      ? {}
+      : {
+          evaluacionTesting: leerSeccion("Testing", () =>
+            leerEvaluacionTesting(valor.evaluacionTesting),
+          ),
+        }),
     testingInicializado:
-      valor.testingInicializado === true || actividadesTesting.length > 0,
+      valor.testingInicializado ?? actividadesTesting.length > 0,
     ...directos,
     riesgos,
     riesgosInicializados:

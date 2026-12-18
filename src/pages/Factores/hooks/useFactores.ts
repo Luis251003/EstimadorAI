@@ -27,19 +27,11 @@ export function useFactores(habilitado = true) {
   const [cargando, setCargando] = useState(false);
   const [errorInicializacion, setErrorInicializacion] = useState("");
   const [reintento, setReintento] = useState(0);
-  const {
-    esfuerzo: base,
-    cantidad,
-    validos,
-  } = useMemo(
-    () =>
-      sumarRequerimientos(
-        estimacion.requerimientos,
-        estimacion.analisis.lenguaje,
-      ),
-    [estimacion.requerimientos, estimacion.analisis.lenguaje],
+  const { esfuerzo: base, cantidad } = useMemo(
+    () => sumarRequerimientos(estimacion.requerimientos),
+    [estimacion.requerimientos],
   );
-  const basePendiente = cantidad === 0 || validos !== cantidad;
+  const basePendiente = cantidad === 0 || !Number.isFinite(base);
   const puedeInicializar = habilitado && !basePendiente;
 
   useEffect(() => {

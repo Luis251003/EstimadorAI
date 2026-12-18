@@ -3,6 +3,7 @@ import Button from "@/components/Button/Button";
 import EmptyState from "@/components/EmptyState/EmptyState";
 import Icon from "@/components/Icon/Icon";
 import { useEstimacion } from "@/hooks/useEstimacion";
+import { TESTING_USE_MOCK } from "@/config/services";
 import { useToast } from "@/hooks/useToast";
 import ConfirmarEliminacion from "@/components/Modal/ConfirmarEliminacion";
 import PanelTesting from "@/pages/Factores/components/PanelTesting";
@@ -21,20 +22,49 @@ export default function TestingFactores({
   base: number | null;
   habilitada: boolean;
 }) {
-  const { estimacion, calculoFactores, guardando, guardarTesting } =
-    useEstimacion();
+  const {
+    estimacion,
+    calculoFactores,
+    guardando,
+    guardarTesting,
+    errorTesting,
+  } = useEstimacion();
   const { mostrarToast } = useToast();
   const [seleccion, seleccionar] = useState<Seleccion | null>(null);
   const [eliminarId, setEliminarId] = useState<string | null>(null);
   const [eliminando, setEliminando] = useState(false);
   const [errorEliminacion, setErrorEliminacion] = useState("");
-  const [errorInicio, setErrorInicio] = useState("");
+  const [errorLocal, setErrorInicio] = useState("");
+  const errorInicio = errorTesting || errorLocal;
   const iniciando = useRef(false);
+  const esperandoDesde = useRef<number | null>(null);
   const actividades = estimacion.actividadesTesting;
   const iniciado = estimacion.testingInicializado;
 
   useEffect(() => {
+    if (!import.meta.env.DEV || TESTING_USE_MOCK) return;
     if (
+      errorInicio ||
+      estimacion.estadosEtapas.requerimientos !== "completada"
+    ) {
+      esperandoDesde.current = null;
+    } else if (!iniciado) {
+      esperandoDesde.current ??= performance.now();
+    } else {
+      const ms =
+        esperandoDesde.current === null
+          ? 0
+          : performance.now() - esperandoDesde.current;
+      console.info("[Testing F4] Tabla disponible", {
+        esperaEnPestanaMs: Math.round(ms),
+      });
+      esperandoDesde.current = null;
+    }
+  }, [iniciado, errorInicio, estimacion.estadosEtapas.requerimientos]);
+
+  useEffect(() => {
+    if (
+      !TESTING_USE_MOCK ||
       !habilitada ||
       iniciado ||
       guardando ||
@@ -45,7 +75,6 @@ export default function TestingFactores({
     iniciando.current = true;
     void guardarTesting({ accion: "inicializar" })
       .catch((error: unknown) => {
-        // TODO: confirmar el texto de error al cargar Testing.
         setErrorInicio(
           error instanceof Error ? error.message : "No se pudo cargar Testing.",
         );
@@ -112,9 +141,15 @@ export default function TestingFactores({
     <>
       {habilitada && !iniciado && !errorInicio && (
         <div className="factores-page__cargando" role="status">
-          {/* TODO: confirmar el mensaje de carga de Testing. */}
-          <Icon name="loader" className="spin" size={20} />
-          Cargando Testing…
+          {TESTING_USE_MOCK ||
+          estimacion.estadosEtapas.requerimientos === "completada" ? (
+            <>
+              <Icon name="loader" className="spin" size={20} />
+              Cargando Testing…
+            </>
+          ) : (
+            "Completa y confirma Requerimientos antes de continuar."
+          )}
         </div>
       )}
       {errorInicio && (
@@ -124,7 +159,14 @@ export default function TestingFactores({
         >
           <Icon name="alert" size={16} />
           <span>{errorInicio}</span>
-          <Button onClick={() => setErrorInicio("")}>Reintentar</Button>
+          <Button
+            onClick={() => {
+              if (TESTING_USE_MOCK) setErrorInicio("");
+              else void guardarTesting({ accion: "inicializar" });
+            }}
+          >
+            Reintentar
+          </Button>
         </div>
       )}
       {iniciado && (

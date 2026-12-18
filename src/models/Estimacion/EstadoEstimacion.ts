@@ -3,6 +3,7 @@ import type { EtapaId } from "@/models/Estimacion/EtapaId";
 import type { Factor } from "@/models/Factores/Factor";
 import type { RolGestion } from "@/models/Factores/Gestion";
 import type { ActividadTesting } from "@/models/Factores/Testing";
+import type { EvaluacionTesting } from "@/models/Factores/TestingResponseDTO";
 import type { Estaticos } from "@/models/Factores/Estaticos";
 import type { ItoProfile } from "@/models/Factores/SoporteIto";
 import type { RiskFactor } from "@/models/Factores/Riesgos";
@@ -10,10 +11,17 @@ import type { RolPerfil } from "@/models/RolesCostos/RolesCostos";
 import type { PhaseConfig } from "@/models/Cronograma/Cronograma";
 import type { ExportSelection } from "@/models/DocumentoFinal/DocumentoFinal";
 import type { MatrizDistribucion } from "@/models/FasesCostos/FasesCostos";
-import type { EstadoDiasGestion, PestanaDiasGestion } from "@/models/DiasGestion/DiasGestion";
+import type {
+  EstadoDiasGestion,
+  PestanaDiasGestion,
+} from "@/models/DiasGestion/DiasGestion";
 import type { Requerimiento } from "@/models/Requerimientos/Requerimiento";
 
-export type EstadoEtapa = "bloqueada" | "pendiente" | "completada" | "desactualizada";
+export type EstadoEtapa =
+  | "bloqueada"
+  | "pendiente"
+  | "completada"
+  | "desactualizada";
 
 export interface EstadoEstimacion {
   id: string;
@@ -30,6 +38,7 @@ export interface EstadoEstimacion {
   gestionInicializada: boolean;
   actividadesTesting: ActividadTesting[];
   testingInicializado: boolean;
+  evaluacionTesting?: EvaluacionTesting;
   estaticos: Estaticos;
   estaticosInicializados: boolean;
   soporteIto: ItoProfile[];

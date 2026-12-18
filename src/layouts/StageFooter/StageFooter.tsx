@@ -4,10 +4,7 @@ import Button from "@/components/Button/Button";
 import Icon from "@/components/Icon/Icon";
 import { useEstimacion } from "@/hooks/useEstimacion";
 import { camposObligatoriosPendientes } from "@/utils/analisisValidation";
-import {
-  motivoBloqueoRequerimientos,
-  sumarRequerimientos,
-} from "@/utils/calculoRequerimientos";
+import { motivoBloqueoRequerimientos } from "@/utils/calculoRequerimientos";
 import {
   encontrarRutaEtapa,
   routeDefinitions,
@@ -62,10 +59,6 @@ export default function StageFooter({
     currentRoute?.id === "cronograma";
   const missing = camposObligatoriosPendientes(estimacion.analisis).length;
   const previous = routeDefinitions[index - 1];
-  const totals = sumarRequerimientos(
-    estimacion.requerimientos,
-    estimacion.analisis.lenguaje,
-  );
   const motivo = isRequirements
     ? motivoBloqueoRequerimientos(estimacion)
     : motivoContinuar;
@@ -111,12 +104,6 @@ export default function StageFooter({
             {missing === 1
               ? "Falta 1 campo obligatorio"
               : "Faltan " + missing + " campos obligatorios"}
-          </span>
-        ) : isRequirements && totals.incompletos > 0 ? (
-          <span className="stage-footer__missing" role="status">
-            {totals.incompletos === 1
-              ? "1 requerimiento incompleto"
-              : totals.incompletos + " requerimientos incompletos"}
           </span>
         ) : !habilitaContinuar ? (
           <span className="stage-footer__pending">

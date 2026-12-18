@@ -38,9 +38,7 @@ export default function FactoresPage({
   const control = useFactores();
   const directos = seccion === "estaticos" || seccion === "soporte-ito";
   const iniciados =
-    estimacion.estaticosInicializados &&
-    estimacion.soporteItoInicializado &&
-    estimacion.testingInicializado;
+    estimacion.estaticosInicializados && estimacion.soporteItoInicializado;
   const habilitada = control.listo || control.basePendiente;
   useEffect(() => {
     if (directos && habilitada && !iniciados && !guardando)

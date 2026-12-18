@@ -161,6 +161,8 @@ export function tieneCambiosSinGuardar(
     JSON.stringify(actual.actividadesTesting) !==
       JSON.stringify(guardada.actividadesTesting) ||
     actual.testingInicializado !== guardada.testingInicializado ||
+    JSON.stringify(actual.evaluacionTesting) !==
+      JSON.stringify(guardada.evaluacionTesting) ||
     JSON.stringify(actual.estaticos) !== JSON.stringify(guardada.estaticos) ||
     actual.estaticosInicializados !== guardada.estaticosInicializados ||
     JSON.stringify(actual.soporteIto) !== JSON.stringify(guardada.soporteIto) ||
@@ -188,6 +190,14 @@ export function puedeAccederEtapa(
   etapa: EtapaId,
 ): boolean {
   if (etapa === "analisis") return true;
+  if (
+    (estimacion.evaluacionTesting ||
+      estimacion.actividadesTesting.length > 0) &&
+    !estimacion.testingInicializado &&
+    etapa !== "requerimientos" &&
+    etapa !== "factores"
+  )
+    return false;
   const etapas = estimacion.estadosEtapas;
   if (
     (etapa === "estimacion-final" ||
@@ -341,7 +351,10 @@ function recalcularPorLenguaje(
   lenguaje: string,
 ): Requerimiento[] {
   const normalizado = lenguaje.trim();
-  if (!normalizado || requerimientos.every((item) => item.lenguaje === normalizado))
+  if (
+    !normalizado ||
+    requerimientos.every((item) => item.lenguaje === normalizado)
+  )
     return requerimientos;
   return requerimientos.map((item) =>
     recalcularRequerimiento(item, normalizado),
@@ -461,7 +474,11 @@ function actualizarListaRequerimientos(
   return {
     ...estimacion,
     requerimientos,
-    estadosEtapas: invalidarPosteriores(estados, "requerimientos", cambioEsfuerzo),
+    estadosEtapas: invalidarPosteriores(
+      estados,
+      "requerimientos",
+      cambioEsfuerzo,
+    ),
   };
 }
 
@@ -506,8 +523,7 @@ export function aplicarGeneracion(
   );
   if (
     respuesta.some(
-      (item) =>
-        item.necesidadId !== null && !necesidades.has(item.necesidadId),
+      (item) => item.necesidadId !== null && !necesidades.has(item.necesidadId),
     )
   )
     throw new Error(

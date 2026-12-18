@@ -39,6 +39,14 @@ import type { ExportSelection } from "@/models/DocumentoFinal/DocumentoFinal";
 import type { MatrizDistribucion } from "@/models/FasesCostos/FasesCostos";
 import { gestionService } from "@/services/gestionService";
 import { testingService } from "@/services/testingService";
+import { TESTING_USE_MOCK } from "@/config/services";
+import { useTestingAgente } from "@/hooks/useTestingAgente";
+import {
+  aplicarEvaluacionTesting,
+  baseParaTesting,
+  esSimulacionIntacta,
+  prepararTestingConfirmado,
+} from "@/utils/testingMapper";
 import {
   aplicarEstaticos,
   catalogoEstaticos,
@@ -73,13 +81,13 @@ import type {
   BorradorRequerimiento,
   Requerimiento,
 } from "@/models/Requerimientos/Requerimiento";
-import { sumarRequerimientos } from "@/utils/calculoRequerimientos";
 import { borradoresService } from "@/services/borrador/borradoresService";
 import { factoresService } from "@/services/factoresService";
 import { camposObligatoriosPendientes } from "@/utils/analisisValidation";
 import { parsearEstadoEstimacion } from "@/utils/borradoresSchema";
 import {
   aplicarGeneracion,
+  analisisIguales,
   clonarEstimacion,
   confirmarFactores,
   confirmarRequerimientos,
@@ -130,6 +138,7 @@ export interface EstimacionContextValue {
   completarResumen: () => Promise<void>;
   guardarGestion: (request: GestionRequest) => Promise<void>;
   guardarTesting: (request: TestingRequest) => Promise<void>;
+  errorTesting: string;
   calculoFactores: ReturnType<typeof calcularPestanasFactores>;
   inicializarDirectos: () => void;
   guardarEstaticos: (request: EstaticosRequest) => Promise<void>;
@@ -184,17 +193,12 @@ function conPropuestaTesting(
   estimacion: EstadoEstimacion,
   base: number | null,
 ) {
-  return estimacion.testingInicializado
+  return !TESTING_USE_MOCK || estimacion.testingInicializado
     ? estimacion
     : actualizarTestingEnEstimacion(
         estimacion,
         testingService.aplicar({ accion: "inicializar" }, [], base).actividades,
       );
-}
-
-function baseParaTesting(estimacion: EstadoEstimacion) {
-  const { esfuerzo, cantidad } = sumarRequerimientos(estimacion.requerimientos);
-  return cantidad > 0 ? esfuerzo : null;
 }
 
 function conPropuestaEstaticos(estimacion: EstadoEstimacion) {
@@ -241,9 +245,17 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
     sesionRef = useRef(0),
     guardandoRef = useRef(false);
   const inicializacionFactoresRef = useRef<InicializacionFactores | null>(null);
+  const { errorTesting, iniciarTesting, cancelarTesting, liberarTesting } =
+    useTestingAgente(guardandoRef);
   const actualizarEstado = useCallback(
     (actualizar: (actual: EstadoContexto) => EstadoContexto): void => {
       const siguiente = actualizar(estadoRef.current);
+      if (
+        estadoRef.current.estimacion.estadosEtapas.requerimientos ===
+          "completada" &&
+        siguiente.estimacion.estadosEtapas.requerimientos !== "completada"
+      )
+        cancelarTesting();
       if (
         siguiente.estimacion.documentoFinalizado &&
         siguiente.estimacion.estadosEtapas["documento-final"] !== "completada"
@@ -256,12 +268,36 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
       estadoRef.current = siguiente;
       setEstado(siguiente);
     },
-    [],
+    [cancelarTesting],
   );
-  const cambiarGuardado = useCallback((enCurso: boolean): void => {
-    guardandoRef.current = enCurso;
-    setGuardando(enCurso);
-  }, []);
+  const generarTesting = useCallback(() => {
+    const { estimacion } = estadoRef.current;
+    const sesion = sesionRef.current;
+    return iniciarTesting(estimacion, (resultado) => {
+      actualizarEstado((actual) => {
+        const vigente = actual.estimacion;
+        if (
+          sesionRef.current !== sesion ||
+          vigente.id !== estimacion.id ||
+          vigente.estadosEtapas.requerimientos !== "completada" ||
+          vigente.testingInicializado
+        )
+          return actual;
+        return {
+          ...actual,
+          estimacion: aplicarEvaluacionTesting(vigente, resultado),
+        };
+      });
+    });
+  }, [actualizarEstado, iniciarTesting]);
+  const cambiarGuardado = useCallback(
+    (enCurso: boolean): void => {
+      guardandoRef.current = enCurso;
+      setGuardando(enCurso);
+      if (!enCurso) liberarTesting();
+    },
+    [liberarTesting],
+  );
   const { estimacion, guardada } = estado;
   const cambiosSinGuardar = tieneCambiosSinGuardar(estimacion, guardada);
   useEffect(() => {
@@ -375,10 +411,11 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
     inicializacionFactoresRef.current = null;
   }, []);
   const nuevaEstimacion = useCallback(() => {
+    cancelarTesting();
     cancelarInicializacionFactores();
     sesionRef.current += 1;
     actualizarEstado(() => crearEstadoContexto());
-  }, [actualizarEstado, cancelarInicializacionFactores]);
+  }, [actualizarEstado, cancelarInicializacionFactores, cancelarTesting]);
 
   const guardarBorrador = useCallback(async (): Promise<void> => {
     if (guardandoRef.current)
@@ -403,11 +440,20 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
       const estimacion = normalizarEstimacion(
         parsearEstadoEstimacion(borrador.estimacion),
       );
+      // Un borrador antiguo puede tener filas manuales aunque su marca sea falsa.
+      if (
+        !estimacion.evaluacionTesting &&
+        !estimacion.testingInicializado &&
+        estimacion.actividadesTesting.length &&
+        !esSimulacionIntacta(estimacion)
+      )
+        estimacion.testingInicializado = true;
       if (estimacion.id === estadoRef.current.estimacion.id)
         estimacion.proximoCodigoRequerimiento = Math.max(
           estimacion.proximoCodigoRequerimiento,
           estadoRef.current.estimacion.proximoCodigoRequerimiento,
         );
+      cancelarTesting(estimacion);
       cancelarInicializacionFactores();
       sesionRef.current += 1;
       actualizarEstado(() => ({
@@ -417,7 +463,7 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
         avisoAutoguardado: null,
       }));
     },
-    [actualizarEstado, cancelarInicializacionFactores],
+    [actualizarEstado, cancelarInicializacionFactores, cancelarTesting],
   );
   const eliminarBorrador = useCallback(
     (id: string): boolean => {
@@ -431,6 +477,7 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
     [nuevaEstimacion],
   );
   const descartarCambios = useCallback(() => {
+    cancelarTesting(estadoRef.current.guardada);
     cancelarInicializacionFactores();
     sesionRef.current += 1;
     actualizarEstado((actual) => ({
@@ -439,7 +486,7 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
       validacionVisible: false,
       avisoAutoguardado: null,
     }));
-  }, [actualizarEstado, cancelarInicializacionFactores]);
+  }, [actualizarEstado, cancelarInicializacionFactores, cancelarTesting]);
 
   const inicializarFactores = useCallback((): Promise<void> => {
     const original = clonarEstimacion(estadoRef.current.estimacion),
@@ -467,7 +514,13 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
           throw new DOMException("La operación fue cancelada.", "AbortError");
         if (estadoRef.current.estimacion.factoresInicializados) return;
         // TODO: confirmar el mensaje de cambio concurrente con los datos del agente.
-        if (tieneCambiosSinGuardar(estadoRef.current.estimacion, original))
+        // Testing puede terminar antes que Comunes sin cambiar sus entradas.
+        const vigente = estadoRef.current.estimacion;
+        if (
+          !analisisIguales(vigente.analisis, original.analisis) ||
+          JSON.stringify(vigente.requerimientos) !==
+            JSON.stringify(original.requerimientos)
+        )
           throw new Error(
             "Los datos cambiaron mientras se proponían los factores. Vuelve a intentarlo.",
           );
@@ -574,12 +627,16 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
     cambiarGuardado(true);
     const sesion = sesionRef.current;
     try {
-      await persistirCambio(siguiente, original, sesion);
+      const preparada = TESTING_USE_MOCK
+        ? siguiente
+        : await prepararTestingConfirmado(siguiente);
+      await persistirCambio(preparada, original, sesion);
+      void generarTesting();
       return true;
     } finally {
       cambiarGuardado(false);
     }
-  }, [cambiarGuardado, persistirCambio]);
+  }, [cambiarGuardado, persistirCambio, generarTesting]);
 
   const guardarFactor = useCallback(
     async (datos: DatosFactor, id?: string): Promise<Factor> => {
@@ -644,7 +701,7 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
         actual.riesgosInicializados &&
         actual.estaticosInicializados &&
         actual.soporteItoInicializado &&
-        actual.testingInicializado
+        (!TESTING_USE_MOCK || actual.testingInicializado)
       )
         return;
       if (guardandoRef.current)
@@ -682,6 +739,10 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
       const actual = estadoRef.current.estimacion;
       if (request.accion === "inicializar" && actual.testingInicializado)
         return;
+      if (!TESTING_USE_MOCK && !actual.testingInicializado) {
+        if (request.accion === "inicializar") return generarTesting();
+        throw new Error("Espera a que se genere Testing antes de editar.");
+      }
       // TODO: confirmar el texto para guardados simultáneos.
       if (guardandoRef.current)
         throw new Error("Hay un guardado en curso. Espera a que termine.");
@@ -711,7 +772,7 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
         cambiarGuardado(false);
       }
     },
-    [actualizarEstado, cambiarGuardado, persistirCambio],
+    [actualizarEstado, cambiarGuardado, persistirCambio, generarTesting],
   );
 
   const inicializarDirectos = useCallback(() => {
@@ -768,7 +829,7 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
         actual.riesgosInicializados &&
         actual.estaticosInicializados &&
         actual.soporteItoInicializado &&
-        actual.testingInicializado
+        (!TESTING_USE_MOCK || actual.testingInicializado)
       )
         return;
       if (guardandoRef.current)
@@ -803,6 +864,12 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
       estadoRef.current.estimacion.estadosEtapas.requerimientos !== "completada"
     )
       throw new Error("Completa y confirma Requerimientos antes de continuar.");
+    if (!TESTING_USE_MOCK && !estadoRef.current.estimacion.testingInicializado)
+      throw new Error(
+        errorTesting
+          ? "Reintenta la generación en Testing antes de continuar."
+          : "Espera a que termine la generación de Testing.",
+      );
     const idOriginal = estadoRef.current.estimacion.id,
       sesion = sesionRef.current;
     // También espera la carga que ya esté en curso; no genera un segundo catálogo.
@@ -825,7 +892,7 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
     } finally {
       cambiarGuardado(false);
     }
-  }, [cambiarGuardado, inicializarFactores, persistirCambio]);
+  }, [cambiarGuardado, inicializarFactores, persistirCambio, errorTesting]);
 
   const completarResumen = useCallback(async (): Promise<void> => {
     if (guardandoRef.current)
@@ -1044,6 +1111,7 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
       completarFactores,
       guardarGestion,
       guardarTesting,
+      errorTesting,
       calculoFactores,
       inicializarDirectos,
       guardarEstaticos,
@@ -1090,6 +1158,7 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
       completarFactores,
       guardarGestion,
       guardarTesting,
+      errorTesting,
       calculoFactores,
       inicializarDirectos,
       guardarEstaticos,

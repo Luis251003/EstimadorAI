@@ -105,8 +105,5 @@ export function resumirFactores(
 export function obtenerBaseFactores(
   estimacion: Pick<EstadoEstimacion, "requerimientos" | "analisis">,
 ): number {
-  return sumarRequerimientos(
-    estimacion.requerimientos,
-    estimacion.analisis.lenguaje,
-  ).esfuerzo;
+  return sumarRequerimientos(estimacion.requerimientos).esfuerzo;
 }

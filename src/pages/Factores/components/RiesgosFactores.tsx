@@ -32,13 +32,9 @@ export default function RiesgosFactores({
     riesgosInicializados,
     estaticosInicializados,
     soporteItoInicializado,
-    testingInicializado,
   } = estimacion;
   const iniciado =
-    riesgosInicializados &&
-    estaticosInicializados &&
-    soporteItoInicializado &&
-    testingInicializado;
+    riesgosInicializados && estaticosInicializados && soporteItoInicializado;
   const totales = calculoFactores.riesgos;
   const riesgoPanel =
     panel && panel.modo !== "agregar"

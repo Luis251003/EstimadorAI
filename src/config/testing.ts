@@ -11,7 +11,7 @@ export const MAX_PORCENTAJE_TESTING = 100;
 // TODO: confirmar las horas sugeridas al agregar una actividad.
 export const HORAS_SUGERIDAS_TESTING = 16;
 
-// TODO: confirmar los parámetros iniciales con el agente de Testing.
+// Solo para el modo simulado y la identificación de borradores anteriores.
 export const PROPUESTA_TESTING = [
   {
     id: "testing-uat-1",

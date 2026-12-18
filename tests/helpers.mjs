@@ -1,8 +1,12 @@
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 
-export async function crearServidorPruebas({ mocks = true } = {}) {
+export async function crearServidorPruebas({
+  mocks = true,
+  testingMock = true,
+} = {}) {
   process.env.VITE_USE_MOCK_SERVICES = String(mocks);
+  process.env.VITE_TESTING_USE_MOCK = String(testingMock);
   const server = await createServer({
     root: fileURLToPath(new URL("../", import.meta.url)),
     configFile: fileURLToPath(new URL("../vite.config.ts", import.meta.url)),

@@ -1,4 +1,3 @@
-import { USE_MOCK_SERVICES } from "@/config/services";
 import {
   EQUIPO_TESTING,
   HORAS_SUGERIDAS_TESTING,
@@ -25,7 +24,6 @@ function proponerActividades(base: number | null): ActividadTesting[] {
     const baseActividad =
       base === null ? "" : ` (${formatearDecimal(base, " h")})`;
     const porcentaje = formatearDecimal(parametro, "%");
-    // TODO: confirmar la redacción de los comentarios que propone el agente de Testing.
     const comentario =
       metodo === "desarrollo"
         ? `Se aplica el ${porcentaje} al esfuerzo base de Desarrollo${baseActividad} para la certificación UAT.`
@@ -42,7 +40,9 @@ function aplicarTesting(
   base: number | null,
 ): TestingResponse {
   if (request.accion === "inicializar")
-    return { actividades: proponerActividades(base) };
+    return {
+      actividades: parsearActividadesTesting(proponerActividades(base)),
+    };
   if (request.accion === "agregar") {
     const nueva: ActividadTesting = {
       ...request.datos,
@@ -72,14 +72,8 @@ function aplicarTesting(
   return { actividades: parsearActividadesTesting(siguientes) };
 }
 
-const local = {
+// Las operaciones de edición siguen siendo locales. Solo la propuesta usa F4.
+export const testingService = {
   aplicar: aplicarTesting,
   sugerirHorasFijas: () => HORAS_SUGERIDAS_TESTING,
 };
-
-// TODO: conectar el servicio de Testing cuando exista el backend.
-const servicios: { local: typeof local; backend?: typeof local } = { local };
-
-export const testingService = USE_MOCK_SERVICES
-  ? servicios.local
-  : (servicios.backend ?? servicios.local);
