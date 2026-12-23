@@ -1,8 +1,8 @@
-import type { StaticFactor } from "@/models/Factores/Estaticos";
+import type { StaticFactor } from "@/models/Factores/Estaticos/Estaticos";
 import { totalFactorEstatico } from "@/utils/calculoEstaticos";
 import { nombreEstaticoValido } from "@/utils/factoresDirectosSchema";
 import { leerHorasEditadas } from "@/utils/horasDirectas";
-import { HorasDirectas, NombreDirecto } from "../components/CamposDirectos";
+import { HorasDirectas, NombreDirecto } from "../Factores/components/CamposDirectos";
 
 export function valoresEquipo(factor?: StaticFactor) {
   return {

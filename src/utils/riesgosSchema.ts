@@ -1,5 +1,5 @@
 import { DISCIPLINAS_RIESGO } from "@/config/riesgos";
-import type { DatosRiesgo, RiskFactor } from "@/models/Factores/Riesgos";
+import type { DatosRiesgo, RiskFactor } from "@/models/Factores/Riesgos/Riesgos";
 import { crearHorasRiesgo, horasRiesgoValidas } from "@/utils/calculoRiesgos";
 import { isRecord } from "@/utils/isRecord";
 

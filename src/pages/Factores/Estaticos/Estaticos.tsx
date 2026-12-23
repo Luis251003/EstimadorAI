@@ -1,11 +1,11 @@
 import Button from "@/components/Button/Button";
 import ConfirmarEliminacion from "@/components/Modal/ConfirmarEliminacion";
 import { useEstimacion } from "@/hooks/useEstimacion";
-import type { StaticFactor } from "@/models/Factores/Estaticos";
+import type { StaticFactor } from "@/models/Factores/Estaticos/Estaticos";
 import { formatearHoras } from "@/utils/formatosEstimacion";
-import { useAccionesDirectas } from "../hooks/useAccionesDirectas";
-import { DetalleDirecto } from "../components/PanelDirecto";
-import CalculoResumenFactor from "../components/CalculoResumenFactor";
+import { useAccionesDirectas } from "../Factores/hooks/useAccionesDirectas";
+import { DetalleDirecto } from "../Factores/components/PanelDirecto";
+import CalculoResumenFactor from "../Factores/components/CalculoResumenFactor";
 import TablaEstaticos from "./TablaEstaticos";
 import FormularioEstatico from "./FormularioEstatico";
 

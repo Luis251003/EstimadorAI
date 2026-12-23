@@ -15,11 +15,11 @@ import type {
 import { ETAPA_IDS, type EtapaId } from "@/models/Estimacion/EtapaId";
 import type { GeneracionRequerimientosSnapshot } from "@/models/Requerimientos/GeneracionRequerimientosSnapshot";
 import type { DatosFactor, Factor } from "@/models/Factores/Factor";
-import type { RolGestion } from "@/models/Factores/Gestion";
-import type { ActividadTesting } from "@/models/Factores/Testing";
-import type { Estaticos } from "@/models/Factores/Estaticos";
-import type { ItoProfile } from "@/models/Factores/SoporteIto";
-import type { RiskFactor } from "@/models/Factores/Riesgos";
+import type { RolGestion } from "@/models/Gestion/Gestion";
+import type { ActividadTesting } from "@/models/Factores/Testing/Testing";
+import type { Estaticos } from "@/models/Factores/Estaticos/Estaticos";
+import type { ItoProfile } from "@/models/Factores/SoporteITO/SoporteIto";
+import type { RiskFactor } from "@/models/Factores/Riesgos/Riesgos";
 import type { RolPerfil } from "@/models/RolesCostos/RolesCostos";
 import {
   calcularRolesCostos,

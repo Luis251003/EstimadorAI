@@ -1,5 +1,5 @@
 import { ETAPAS_ITO } from "@/config/soporteIto";
-import type { DatosPerfilIto, ItoProfile } from "@/models/Factores/SoporteIto";
+import type { DatosPerfilIto, ItoProfile } from "@/models/Factores/SoporteITO/SoporteIto";
 import { porFase } from "@/utils/porFase";
 
 export function especialidadIto(nombre: string) {

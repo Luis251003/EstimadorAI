@@ -3,11 +3,11 @@ import Button from "@/components/Button/Button";
 import Etiqueta from "@/components/Etiqueta/Etiqueta";
 import FormField from "@/components/FormField/FormField";
 import { useEstimacion } from "@/hooks/useEstimacion";
-import type { StaticFactor } from "@/models/Factores/Estaticos";
+import type { StaticFactor } from "@/models/Factores/Estaticos/Estaticos";
 import { formatearHoras } from "@/utils/formatosEstimacion";
-import { ComentarioDirecto } from "../components/CamposDirectos";
-import { PanelDirecto } from "../components/PanelDirecto";
-import CalculoResumenFactor from "../components/CalculoResumenFactor";
+import { ComentarioDirecto } from "../Factores/components/CamposDirectos";
+import { PanelDirecto } from "../Factores/components/PanelDirecto";
+import CalculoResumenFactor from "../Factores/components/CalculoResumenFactor";
 import { CamposEquipo, validarEquipo, valoresEquipo } from "./CamposEquipo";
 import FormularioCategoria from "./FormularioCategoria";
 

@@ -106,7 +106,6 @@ export function obtenerBaseFactores(
   estimacion: Pick<EstadoEstimacion, "requerimientos" | "analisis">,
 ): number {
   return sumarRequerimientos(
-    estimacion.requerimientos,
-    estimacion.analisis.lenguaje,
+    estimacion.requerimientos
   ).esfuerzo;
 }

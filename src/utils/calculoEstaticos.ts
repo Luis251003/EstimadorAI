@@ -1,7 +1,7 @@
 import type {
   Estaticos,
   DatosFactorEstatico,
-} from "@/models/Factores/Estaticos";
+} from "@/models/Factores/Estaticos/Estaticos";
 
 export function totalFactorEstatico({
   Desarrollo,

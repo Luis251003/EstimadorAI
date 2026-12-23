@@ -58,14 +58,11 @@ function horasPorDisciplina(asignadas: Partial<HorasResumen>): HorasResumen {
 }
 
 export function calcularResumenEstimacion(estimacion: EstadoEstimacion) {
-  const requerimientos = sumarRequerimientos(
-    estimacion.requerimientos,
-    estimacion.analisis.lenguaje,
-  );
+  const requerimientos = sumarRequerimientos(estimacion.requerimientos);
   const base =
-    requerimientos.cantidad === requerimientos.validos
-      ? requerimientos.esfuerzo
-      : null;
+    requerimientos.cantidad > 0 && !estimacion.analisis.lenguaje.trim()
+      ? null
+      : requerimientos.esfuerzo;
   const factores =
     base === null ? null : resumirFactores(estimacion.factores, base);
   const testing = calcularTesting(estimacion.actividadesTesting, base).total;

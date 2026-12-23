@@ -1,5 +1,5 @@
 import { EQUIPO_TESTING, MAX_NOMBRE_TESTING } from "@/config/testing";
-import type { ActividadTesting } from "@/models/Factores/Testing";
+import type { ActividadTesting } from "@/models/Factores/Testing/Testing";
 import {
   esMetodoTesting,
   parametroTestingValido,

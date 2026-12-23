@@ -1,5 +1,5 @@
 import { DISCIPLINAS_RIESGO } from "@/config/riesgos";
-import type { DisciplineHours, RiskFactor } from "@/models/Factores/Riesgos";
+import type { DisciplineHours, RiskFactor } from "@/models/Factores/Riesgos/Riesgos";
 import { formatearDecimal } from "@/utils/formatosEstimacion";
 import { redondear1Decimal } from "@/utils/redondeo";
 

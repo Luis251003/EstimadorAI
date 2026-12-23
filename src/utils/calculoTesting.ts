@@ -2,7 +2,7 @@ import { MAX_PORCENTAJE_TESTING, METODOS_TESTING } from "@/config/testing";
 import type {
   ActividadTesting,
   MetodoTesting,
-} from "@/models/Factores/Testing";
+} from "@/models/Factores/Testing/Testing";
 
 export function esMetodoTesting(valor: unknown): valor is MetodoTesting {
   return typeof valor === "string" && Object.hasOwn(METODOS_TESTING, valor);

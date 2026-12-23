@@ -7,9 +7,9 @@ import {
   nombreEstaticoValido,
 } from "@/utils/factoresDirectosSchema";
 import { formatearHoras } from "@/utils/formatosEstimacion";
-import CalculoResumenFactor from "../components/CalculoResumenFactor";
-import { NombreDirecto } from "../components/CamposDirectos";
-import { PanelDirecto } from "../components/PanelDirecto";
+import CalculoResumenFactor from "../Factores/components/CalculoResumenFactor";
+import { NombreDirecto } from "../Factores/components/CamposDirectos";
+import { PanelDirecto } from "../Factores/components/PanelDirecto";
 import { CamposEquipo, validarEquipo, valoresEquipo } from "./CamposEquipo";
 
 const nuevaFila = () => ({ id: crypto.randomUUID(), campos: valoresEquipo() });

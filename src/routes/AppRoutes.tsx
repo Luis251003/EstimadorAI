@@ -11,7 +11,7 @@ import Login from "@/pages/Login/Login";
 import { PESTANAS_DIAS_GESTION } from "@/config/gestion";
 import StageGuard from "@/routes/StageGuard";
 import { defaultRoute, routeDefinitions } from "@/routes/routeDefinitions";
-import FactoresPage from "@/pages/Factores/FactoresPage";
+import FactoresPage from "@/pages/Factores/Factores/FactoresPage";
 import StagePlaceholder from "@/components/StagePlaceholder/StagePlaceholder";
 import FasesCostosPage from "@/pages/FasesCostos/FasesCostosPage";
 import { sesionActiva } from "@/services/usuario/authService";

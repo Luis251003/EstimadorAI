@@ -1,7 +1,7 @@
 import { FASES } from "@/config/fasesCostos";
 import { CANTIDAD_PERSONAS_OPCIONES } from "@/config/gestion";
 import type { EstadoDiasGestion } from "@/models/DiasGestion/DiasGestion";
-import type { RolGestion } from "@/models/Factores/Gestion";
+import type { RolGestion } from "@/models/Gestion/Gestion";
 import {
   crearEstadoDiasGestionInicial,
   normalizarCantidadPersonas,

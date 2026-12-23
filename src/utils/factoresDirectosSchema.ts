@@ -4,8 +4,8 @@ import type {
   Estaticos,
   StaticCategory,
   StaticFactor,
-} from "@/models/Factores/Estaticos";
-import type { ItoProfile } from "@/models/Factores/SoporteIto";
+} from "@/models/Factores/Estaticos/Estaticos";
+import type { ItoProfile } from "@/models/Factores/SoporteITO/SoporteIto";
 import { especialidadIto } from "@/utils/calculoSoporteIto";
 import { isRecord } from "@/utils/isRecord";
 import { porFase } from "@/utils/porFase";

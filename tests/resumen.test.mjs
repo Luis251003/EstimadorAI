@@ -19,7 +19,7 @@ const {
 const { formatearHoras, formatearDecimal } = await cargar(
   "utils/formatosEstimacion",
 );
-const { calcularRequerimiento } = await cargar("utils/calculoRequerimientos");
+const { calcularMedidas } = await cargar("utils/calculoRequerimientos");
 const { porFase } = await cargar("utils/porFase");
 const { crearAnalisisVacio } = await cargar("utils/analisisValidation");
 const { riesgosService } = await cargar("services/riesgosService");
@@ -62,23 +62,28 @@ test("consolida las cifras de referencia y conserva la proporción antes de form
 function crearEscenario() {
   const estimacion = crearEstimacionVacia();
   estimacion.analisis = analisisObligatoriosCompletos(crearAnalisisVacio);
+  const medidas = calcularMedidas(
+    {
+      complejidadCodigo: "promedio",
+      complejidadRequerimiento: "simple",
+      usabilidad: 1,
+    },
+    estimacion.analisis.lenguaje,
+  );
   estimacion.requerimientos = [
     {
       id: "req-1",
       codigo: "REQ-001",
       nombre: "Cola de eventos",
       descripcion: "Publicar eventos",
-      programa: "Gestor",
-      plataforma: "API",
       complejidadCodigo: "promedio",
       complejidadRequerimiento: "simple",
       usabilidad: 1,
-      comentario: "",
       necesidadId: "nf-1",
+      plataforma: "API",
+      comentario: null,
       origen: "Manual",
-      aplicaciones: [],
-      entregables: [],
-      criteriosAceptacion: [],
+      ...medidas,
     },
   ];
   const factor = {
@@ -169,10 +174,7 @@ function crearEscenario() {
 test("lee las fuentes consolidadas y asigna todos los perfiles por etapas a ITO", () => {
   const estimacion = crearEscenario();
   const { filas, totales, consistente } = calcularResumenEstimacion(estimacion);
-  const esfuerzoBase = calcularRequerimiento(
-    estimacion.requerimientos[0],
-    estimacion.analisis.lenguaje,
-  ).esfuerzo;
+  const esfuerzoBase = estimacion.requerimientos[0].esfuerzo;
   assert.deepEqual(
     filas.map((item) => item.id),
     [

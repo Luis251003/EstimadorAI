@@ -1,6 +1,6 @@
 import { getStepNumber } from "@/config/steps";
 import type { FaseId, PoliticaFases } from "@/models/FasesCostos/FasesCostos";
-import type { PerfilGestion } from "@/models/Factores/Gestion";
+import type { PerfilGestion } from "@/models/Gestion/Gestion";
 
 interface FaseConfig {
   id: FaseId;

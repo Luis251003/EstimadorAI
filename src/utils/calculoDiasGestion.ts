@@ -25,7 +25,7 @@ import type {
   ResultadoDiasGestion,
   ResumenFaseDias,
 } from "@/models/DiasGestion/DiasGestion";
-import type { RolGestion } from "@/models/Factores/Gestion";
+import type { RolGestion } from "@/models/Gestion/Gestion";
 import type { FaseId } from "@/models/FasesCostos/FasesCostos";
 import type { FilaHorasRolFase } from "@/utils/calculoFasesHoras";
 

@@ -8,7 +8,7 @@ import type {
   GestionRequest,
   GestionResponse,
   RolGestion,
-} from "@/models/Factores/Gestion";
+} from "@/models/Gestion/Gestion";
 import { parsearRolesGestion } from "@/utils/gestionSchema";
 import { calcularGestion } from "@/utils/calculoGestion";
 import { formatearDecimal } from "@/utils/formatosEstimacion";

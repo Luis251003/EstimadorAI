@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import AnalisisPage from "@/pages/Analisis/AnalisisPage";
 import RequerimientosPage from "@/pages/Requerimientos/RequerimientosPage";
-import FactoresPage from "@/pages/Factores/FactoresPage";
+import FactoresPage from "@/pages/Factores/Factores/FactoresPage";
 import ResumenPage from "@/pages/Resumen/ResumenPage";
 import RolesCostosPage from "@/pages/RolesCostos/RolesCostosPage";
 import FasesCostosPage from "@/pages/FasesCostos/FasesCostosPage";

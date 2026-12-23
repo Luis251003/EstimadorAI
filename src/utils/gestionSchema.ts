@@ -1,5 +1,5 @@
 import { ETAPAS_GESTION, PERFILES_GESTION } from "@/config/gestion";
-import type { RolGestion } from "@/models/Factores/Gestion";
+import type { RolGestion } from "@/models/Gestion/Gestion";
 import {
   diasGestionValidos,
   porcentajeGestionValido,

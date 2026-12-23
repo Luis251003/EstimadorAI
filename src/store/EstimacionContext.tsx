@@ -26,29 +26,29 @@ import type { Borrador } from "@/models/Borradores/Borrador";
 import type { EstadoEstimacion } from "@/models/Estimacion/EstadoEstimacion";
 import type { EtapaId } from "@/models/Estimacion/EtapaId";
 import type { GeneracionRequerimientosSnapshot } from "@/models/Requerimientos/GeneracionRequerimientosSnapshot";
-import type { DatosFactor, Factor } from "@/models/Factores/Factor";
-import type { GestionRequest } from "@/models/Factores/Gestion";
-import type { TestingRequest } from "@/models/Factores/Testing";
-import type { EstaticosRequest } from "@/models/Factores/Estaticos";
-import type { SoporteItoRequest } from "@/models/Factores/SoporteIto";
+import type { GestionRequest } from "@/models/Gestion/Gestion";
+import type { TestingRequest } from "@/models/Factores/Testing/Testing";
+import type { EstaticosRequest } from "@/models/Factores/Estaticos/Estaticos";
+import type { SoporteItoRequest } from "@/models/Factores/SoporteITO/SoporteIto";
 import { calcularPestanasFactores } from "@/utils/acumuladosFactores";
-import type { RiesgosRequest } from "@/models/Factores/Riesgos";
+import type { RiesgosRequest } from "@/models/Factores/Riesgos/Riesgos";
 import type { RolesCostosRequest } from "@/models/RolesCostos/RolesCostos";
 import type { PhaseConfig } from "@/models/Cronograma/Cronograma";
 import type { ExportSelection } from "@/models/DocumentoFinal/DocumentoFinal";
 import type { MatrizDistribucion } from "@/models/FasesCostos/FasesCostos";
 import { gestionService } from "@/services/gestionService";
-import { testingService } from "@/services/testingService";
+import { testingService } from "@/services/factores/testingService";
 import {
   aplicarEstaticos,
   catalogoEstaticos,
-} from "@/services/estaticosService";
+} from "@/services/factores/estaticosService";
 import {
   aplicarSoporteIto,
   catalogoSoporteIto,
-} from "@/services/soporteItoService";
-import { riesgosService } from "@/services/riesgosService";
+} from "@/services/factores/soporteItoService";
+import { riesgosService } from "@/services/factores/riesgosService";
 import { rolesCostosService } from "@/services/rolesCostosService";
+import { comunService } from "@/services/factores/comunService";
 import {
   actualizarRolesCostosEnEstimacion,
   confirmarFasesCostos,
@@ -75,7 +75,6 @@ import type {
 } from "@/models/Requerimientos/Requerimiento";
 import { sumarRequerimientos } from "@/utils/calculoRequerimientos";
 import { borradoresService } from "@/services/borrador/borradoresService";
-import { factoresService } from "@/services/factoresService";
 import { camposObligatoriosPendientes } from "@/utils/analisisValidation";
 import { parsearEstadoEstimacion } from "@/utils/borradoresSchema";
 import {
@@ -95,6 +94,7 @@ import {
   puedeAccederEtapa,
   tieneCambiosSinGuardar,
 } from "@/utils/estimacionState";
+import type { DatosFactor, Factor } from "@/models/Factores/Factor";
 
 export interface EstimacionContextValue {
   estimacion: EstadoEstimacion;
@@ -450,14 +450,12 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
       return pendiente.promesa;
     cancelarInicializacionFactores();
     const controller = new AbortController();
-    const promesa = factoresService
-      .inicializar(
-        {
-          analisis: original.analisis,
-          requerimientos: original.requerimientos,
-        },
-        controller.signal,
-      )
+    const request = comunService.construirRequest(
+      original.analisis,
+      original.requerimientos,
+    );
+    const promesa = comunService
+      .generar(request, { signal: controller.signal })
       .then((respuesta) => {
         if (
           controller.signal.aborted ||
@@ -471,12 +469,13 @@ export function EstimacionProvider({ children }: { children: ReactNode }) {
           throw new Error(
             "Los datos cambiaron mientras se proponían los factores. Vuelve a intentarlo.",
           );
+        const factores = comunService.aFactores(respuesta);
         // Se usa el estado vigente para conservar la ruta si el analista volvió a Requerimientos.
         actualizarEstado((actual) => ({
           ...actual,
           estimacion: inicializarFactoresEnEstimacion(
             actual.estimacion,
-            respuesta.factores,
+            factores,
           ),
         }));
       })

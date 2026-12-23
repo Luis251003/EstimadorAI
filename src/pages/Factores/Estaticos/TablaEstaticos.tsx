@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { StaticCategory, StaticFactor } from "@/models/Factores/Estaticos";
+import type { StaticCategory, StaticFactor } from "@/models/Factores/Estaticos/Estaticos";
 import { formatearHoras } from "@/utils/formatosEstimacion";
 import type {
   calcularEstaticos,
@@ -9,7 +9,7 @@ import {
   AccionesFila,
   NombreFactor,
   type AccionesDirectas,
-} from "../components/AccionesDirectas";
+} from "../Factores/components/AccionesDirectas";
 import "./Estaticos.css";
 
 function FilaStaticFactor({
